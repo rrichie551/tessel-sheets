@@ -25,6 +25,7 @@ npm test
 - `tests/addon`: 31 tests (prompt parsing, templates, freeze, own-key path, every function and Fill against the real API)
 - `tests/ui/sidebar-test.mjs`: 263 checks of the sidebar in headless Chromium at 300, 240 and 200px wide
 - `tests/ui/site-test.mjs`: 24 pages x 10 screen sizes, 1,251 checks
+- `tests/ui/cross-browser.mjs`: sidebar flows and every page in Safari (WebKit) and Firefox, run on a macOS runner
 - `tests/ui/make-images.mjs`: renders the store images and site icons
 
 Deploy: see `docs/DEPLOY.md`. Before launch: `docs/LAUNCH_CHECKLIST.md`.

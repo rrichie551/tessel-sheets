@@ -1,0 +1,19 @@
+name: Safari and Firefox (macOS)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  browsers:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix tests
+      - run: npx playwright install webkit firefox
+        working-directory: tests
+      - run: node ui/cross-browser.mjs
+        working-directory: tests

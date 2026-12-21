@@ -11,6 +11,7 @@
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@sparticuz/chromium": "^158.0.1",
+    "playwright": "^1.66.1",
     "puppeteer-core": "^26.3.0",
     "vitest": "^2.1.0"
   }
