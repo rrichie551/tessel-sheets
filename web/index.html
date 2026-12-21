@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tessel: AI formulas for Google Sheets</title>
+<meta name="description" content="Tessel puts AI inside Google Sheets formulas. Classify, extract, translate and summarize a whole column, or fill thousands of rows from one instruction.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tessel-ai.com/">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tessel">
+<meta property="og:title" content="Tessel: AI formulas for Google Sheets">
+<meta property="og:description" content="Tessel puts AI inside Google Sheets formulas. Classify, extract, translate and summarize a whole column, or fill thousands of rows from one instruction.">
+<meta property="og:url" content="https://tessel-ai.com/">
+<meta property="og:image" content="https://tessel-ai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessel: a spreadsheet column filling itself with AI answers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(d){var r=d.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;r.className=r.className.replace("no-js","js")+(m?" reduced":" js-anim");})(document);</script>
+<script defer src="assets/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tessel: AI Formulas for Sheets","alternateName":"Tessel","applicationCategory":"BusinessApplication","applicationSubCategory":"Spreadsheet add-on","operatingSystem":"Web browser","url":"https://tessel-ai.com/","image":"https://tessel-ai.com/og.png","description":"An add-on for Google Sheets that puts AI in formulas: classify, extract, translate, summarize and generate text in any cell, plus Fill for thousands of rows.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"100 AI calls a month, plus unlimited calls with your own Gemini or OpenAI key."},{"@type":"Offer","name":"Pro, monthly","price":"12","priceCurrency":"USD","description":"5,000 AI calls a month, billed monthly."},{"@type":"Offer","name":"Pro, yearly","price":"96","priceCurrency":"USD","description":"5,000 AI calls a month, billed yearly."},{"@type":"Offer","name":"Call pack","price":"19","priceCurrency":"USD","description":"3,000 AI calls, one-time, never expire."}],"publisher":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tessel","url":"https://tessel-ai.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What counts as an AI call?","acceptedAnswer":{"@type":"Answer","text":"One call is one cell or one Fill row. If a formula recalculates and the request is the same, in the same sheet, within 30 days, the answer comes from the cache and it is free."}},{"@type":"Question","name":"Will recalculating my sheet use up my calls?","acceptedAnswer":{"@type":"Answer","text":"No. Recalculation never costs twice: repeats of the same request in the same sheet within 30 days are served from the cache at no cost. To freeze results for good, use Extensions › Tessel › Turn AI formulas into values."}},{"@type":"Question","name":"Can I use my own API key?","acceptedAnswer":{"@type":"Answer","text":"Yes. On the Free plan you can add your own Gemini or OpenAI key in the Account tab for unlimited calls. The key stays in your Google account (Apps Script user properties), and requests made with it go straight from Google to the AI provider."}},{"@type":"Question","name":"Which AI models does Tessel use?","acceptedAnswer":{"@type":"Answer","text":"Tessel uses the Google Gemini API by default, and OpenAI as well. Pro adds a smarter model option for harder jobs."}},{"@type":"Question","name":"What happens when my free calls run out?","acceptedAnswer":{"@type":"Answer","text":"Nothing pops up. Cells that could not run show a short note, and the sidebar shows one calm card with your options: wait for next month, add your own key, buy a call pack, or move to Pro."}},{"@type":"Question","name":"How do I pay, and is anything billed through Google?","acceptedAnswer":{"@type":"Answer","text":"Payments go through Stripe Checkout on the web. Nothing is billed through Google. Open the Account tab in the sidebar and choose Upgrade."}},{"@type":"Question","name":"How is Fill different from a formula?","acceptedAnswer":{"@type":"Answer","text":"Fill runs one instruction on the rows you select and writes plain values, not formulas. Nothing recalculates afterwards, so there is no surprise usage. You can watch the progress and press Stop at any time."}},{"@type":"Question","name":"What happens to my cell data?","acceptedAnswer":{"@type":"Answer","text":"Cell text sent to the AI is used only to answer the request. Tessel stores your account email, plan, usage counts and a 30-day result cache (a hash of the request plus the answer) so repeats are free. No ads, and no selling data. The privacy page has the details."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+    <nav class="nav" aria-label="Main"><a href="functions/">Functions</a><a href="guides/">Guides</a><a href="pricing.html">Pricing</a><a href="support.html">Support</a></nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap"><ul><li><a href="functions/">Functions</a></li><li><a href="guides/">Guides</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="support.html">Support</a></li></ul><a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </nav>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="chip"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg>An add-on for Google Sheets</p>
+    <h1 class="display">Write what you want. Tessel <em>fills</em> the column.</h1>
+    <p class="lead">AI inside a formula. Classify, extract, translate and summarize a whole column with functions that work like the ones you already know.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="text-link" href="#functions"><span>See the eight functions</span></a>
+    </div>
+    <p class="hero-note">Free plan with 100 AI calls a month<span class="dot" aria-hidden="true"></span>Recalculation never costs twice</p>
+    <figure class="sheet-stage" aria-label="Product example">
+  <div class="sheet" data-fill role="img" aria-label="Example spreadsheet: six support messages in column B. Column C, Category, fills itself using the formula =TESSEL_CLASSIFY(B2, &quot;Billing, Bug, Feature request&quot;). Results: Billing, Bug, Feature request, Billing, Bug, Feature request.">
+    <div class="sheet-bar">
+      <span class="sheet-doc"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="1.5" width="13" height="15" rx="2.5" fill="none" stroke="#57534B" stroke-width="1.2"/><path d="M5.5 6.5h7M5.5 9.5h7M5.5 12.5h7M9 6.5v6" stroke="#57534B" stroke-width="1.1"/></svg><span class="sheet-name">Support inbox</span><span class="sheet-tab">March export</span></span>
+      <span class="sheet-status"><span class="pulse"></span><span data-status>Done &middot; 6 calls</span></span>
+    </div>
+    <div class="fx-bar"><span class="fx-ref">C2</span><span class="fx-label">fx</span><span class="fx-formula"><span class="t-p">=</span><span class="t-fn">TESSEL_CLASSIFY</span><span class="t-p">(</span><span class="t-ref">B2</span><span class="t-p">, </span><span class="t-str">&quot;Billing, Bug, Feature request&quot;</span><span class="t-p">)</span></span></div>
+    <div class="grid"><div class="gh c-0"></div><div class="gh c-a">A</div><div class="gh c-b">B</div><div class="gh c-c is-col">C</div><div class="rn c-0">1</div><div class="hd c-a">Ticket</div><div class="hd c-b">Message</div><div class="hd c-c">Category</div><div class="rn c-0">2</div><div class="c-a"><span class="id">T-1042</span></div><div class="c-b"><span class="tx">I was charged twice for March</span></div><div class="c-c out is-active" style="--i:0"><span class="val" data-k="billing"><i></i>Billing</span></div><div class="rn c-0">3</div><div class="c-a"><span class="id">T-1043</span></div><div class="c-b"><span class="tx">Export does nothing when I click it on Safari</span></div><div class="c-c out" style="--i:1"><span class="val" data-k="bug"><i></i>Bug</span></div><div class="rn c-0">4</div><div class="c-a"><span class="id">T-1044</span></div><div class="c-b"><span class="tx">Could you add a dark mode for late nights?</span></div><div class="c-c out" style="--i:2"><span class="val" data-k="feature"><i></i>Feature request</span></div><div class="rn c-0">5</div><div class="c-a"><span class="id">T-1045</span></div><div class="c-b"><span class="tx">Please resend the invoice with our VAT number</span></div><div class="c-c out" style="--i:3"><span class="val" data-k="billing"><i></i>Billing</span></div><div class="rn c-0">6</div><div class="c-a"><span class="id">T-1046</span></div><div class="c-b"><span class="tx">The app freezes when I paste 500 rows</span></div><div class="c-c out" style="--i:4"><span class="val" data-k="bug"><i></i>Bug</span></div><div class="rn c-0">7</div><div class="c-a"><span class="id">T-1047</span></div><div class="c-b"><span class="tx">Would love a way to schedule exports</span></div><div class="c-c out" style="--i:5"><span class="val" data-k="feature"><i></i>Feature request</span></div></div>
+  </div>
+  <figcaption class="sheet-foot"><span>One formula, filled down. Each row gets exactly one of your labels.</span>
+    <button class="replay" type="button" data-replay><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7a4.5 4.5 0 1 0 1.4-3.3M2.5 2v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Recalculate</button>
+  </figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2" id="how-h">Three steps, and the second one is <em>typing</em>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-n" aria-hidden="true">1</span><h3>Add Tessel to Sheets</h3><p>Install it from the Google Workspace Marketplace. It lives in the Extensions menu of every spreadsheet.</p><span class="path"><b>Extensions</b><span class="sep">›</span><b>Tessel</b><span class="sep">›</span>Open</span></div>
+      <div class="step"><span class="step-n" aria-hidden="true">2</span><h3>Type a formula, fill it down</h3><p>Say what you want in plain words. Each row gets its own answer in its own cell, so nothing drifts out of line.</p><span class="path"><span class="t-p">=</span><span class="t-fn">TESSEL_EXTRACT</span><span class="t-p">(</span><span class="t-ref">A2</span><span class="t-p">, </span><span class="t-str">&quot;company&quot;</span><span class="t-p">)</span></span></div>
+      <div class="step"><span class="step-n" aria-hidden="true">3</span><h3>Keep the values</h3><p>Happy with the column? Freeze the results as plain text so they never run again.</p><span class="path"><b>Extensions</b><span class="sep">›</span><b>Tessel</b><span class="sep">›</span>Turn AI formulas into values</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="functions" aria-labelledby="fn-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The functions</p>
+      <h2 class="h2" id="fn-h">Eight functions. <em>One</em> job each.</h2>
+      <p class="lead">Each one does a single thing well, so the result is predictable enough to sort, count and build on.</p>
+    </div>
+    <div class="fn-grid"><a class="fn-card" href="functions/tessel.html"><span class="fn-name">TESSEL</span><p>Ask for anything and get an answer in the cell.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL</span><span class="t-p">(</span><span class="t-str">&quot;Write a 1-line product tagline&quot;</span><span class="t-p">, </span><span class="t-ref">A2</span><span class="t-p">)</span></code><span class="res">Soft linen that lets the morning wait.</span></div></a><a class="fn-card" href="functions/tessel-extract.html"><span class="fn-name">TESSEL_EXTRACT</span><p>Pull one specific detail out of messy text.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL_EXTRACT</span><span class="t-p">(</span><span class="t-ref">A2</span><span class="t-p">, </span><span class="t-str">&quot;company name&quot;</span><span class="t-p">)</span></code><span class="res">Northwind Traders</span></div></a><a class="fn-card" href="functions/tessel-classify.html"><span class="fn-name">TESSEL_CLASSIFY</span><p>Sort text into your categories. Returns exactly one.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL_CLASSIFY</span><span class="t-p">(</span><span class="t-ref">B2</span><span class="t-p">, </span><span class="t-str">&quot;Billing, Bug, Feature request&quot;</span><span class="t-p">)</span></code><span class="res">Billing</span></div></a><a class="fn-card" href="functions/tessel-translate.html"><span class="fn-name">TESSEL_TRANSLATE</span><p>Translate a cell into any language you name.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL_TRANSLATE</span><span class="t-p">(</span><span class="t-ref">A2</span><span class="t-p">, </span><span class="t-str">&quot;German&quot;</span><span class="t-p">)</span></code><span class="res">Leinen-Schlafmaske</span></div></a><a class="fn-card" href="functions/tessel-summarize.html"><span class="fn-name">TESSEL_SUMMARIZE</span><p>Shorten long text to the part that matters.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL_SUMMARIZE</span><span class="t-p">(</span><span class="t-ref">A2</span><span class="t-p">, 12)</span></code><span class="res">Wants annual billing and SSO before renewing in May.</span></div></a><a class="fn-card" href="functions/tessel-list.html"><span class="fn-name">TESSEL_LIST</span><p>Generate a list that spills down a column.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL_LIST</span><span class="t-p">(</span><span class="t-str">&quot;Blog post ideas about home coffee&quot;</span><span class="t-p">, 5)</span></code><span class="res">Five ideas, one per row</span></div></a><a class="fn-card" href="functions/tessel-table.html"><span class="fn-name">TESSEL_TABLE</span><p>Generate a whole table, header row included.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL_TABLE</span><span class="t-p">(</span><span class="t-str">&quot;A 4-week content calendar&quot;</span><span class="t-p">, 4)</span></code><span class="res">A table with headers, spilled</span></div></a><a class="fn-card" href="functions/tessel-formula.html"><span class="fn-name">TESSEL_FORMULA</span><p>Describe a calculation, get the Sheets formula.</p><div class="fn-ex"><code><span class="t-p">=</span><span class="t-fn">TESSEL_FORMULA</span><span class="t-p">(</span><span class="t-str">&quot;Sum column C where B is Paid&quot;</span><span class="t-p">)</span></code><span class="res">=SUMIF(B:B, &quot;Paid&quot;, C:C)</span></div></a></div>
+  </div>
+</section>
+
+<section class="section" id="fill" aria-labelledby="fill-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Fill</p>
+      <h2 class="h2" id="fill-h">Thousands of rows, <em>one</em> instruction.</h2>
+      <p class="lead">For the big jobs, open the sidebar. Pick a column, write what you want using your other columns, and run it on the rows you select.</p>
+      <ul class="ticks">
+        <li>Refer to any column <span>by letter or header, like {{A}} or {{Company}}.</span></li>
+        <li>Writes plain values <span>so nothing recalculates and nothing surprises you later.</span></li>
+        <li>Progress you can see <span>and a Stop button that always works.</span></li>
+        <li>Up to 10,000 rows per run <span>on Pro.</span></li>
+      </ul>
+    </div>
+    <div class="panel-stage" aria-hidden="true">
+      <div class="ghost-grid"></div>
+      <div class="sidebar-mock">
+        <div class="sb-top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><b>Tessel</b></div>
+        <div class="sb-tabs"><span class="on">Fill</span><span>Functions</span><span>Account</span></div>
+        <div class="sb-body">
+          <div class="sb-field"><span class="sb-label">Target column</span><div class="sb-input"><span>D &middot; Description</span><svg class="chev" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div></div>
+          <div class="sb-field"><span class="sb-label">Instruction</span><div class="sb-input sb-text"><span>Write a 30-word description of <span class="tok">{{Product}}</span> made from <span class="tok">{{Material}}</span>, for <span class="tok">{{Audience}}</span>.</span></div></div>
+          <div><div class="sb-meta"><span>Rows 2&ndash;501</span><span>312 of 500</span></div><div class="bar" style="margin-top:8px"><i></i></div></div>
+          <div class="sb-actions"><span class="sb-btn">Stop</span><span class="sb-btn dark">Running&hellip;</span></div>
+        </div>
+        <div class="sb-foot"><span>Pro &middot; 1,240 of 5,000 calls this month</span><span class="meter"><i></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="cache" aria-labelledby="cache-h">
+  <div class="wrap cache">
+    <div>
+      <p class="eyebrow">Fair by design</p>
+      <h2 class="h2" id="cache-h">Recalculation never costs <em>twice</em>.</h2>
+      <p class="lead">Spreadsheets recalculate all the time. When the request is the same, in the same sheet, within 30 days, Tessel answers from its cache and it is free.</p>
+      <p class="small" style="margin-top:20px">Want results set in stone? <b>Turn AI formulas into values</b> freezes a column as plain text.</p>
+    </div>
+    <div class="ledger" role="table" aria-label="Example of calls used over a week">
+      <div class="ledger-row" role="row"><span class="ledger-when" role="cell">Mon 09:12</span><span class="ledger-what" role="cell">Classify 200 tickets</span><span class="ledger-cost" role="cell">200 calls</span></div>
+      <div class="ledger-row" role="row"><span class="ledger-when" role="cell">Mon 16:40</span><span class="ledger-what" role="cell">Sheet reopened, recalculated</span><span class="ledger-cost free" role="cell">0 &middot; cached</span></div>
+      <div class="ledger-row" role="row"><span class="ledger-when" role="cell">Wed 11:03</span><span class="ledger-what" role="cell">Filter changed, recalculated</span><span class="ledger-cost free" role="cell">0 &middot; cached</span></div>
+      <div class="ledger-row" role="row"><span class="ledger-when" role="cell">Fri 14:20</span><span class="ledger-what" role="cell">12 new tickets added</span><span class="ledger-cost" role="cell">12 calls</span></div>
+      <div class="ledger-total"><span>This week</span><span>212 calls</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow plain">Pricing</p>
+      <h2 class="h2" id="price-h">Start free. Pay when it's <em>worth</em> it.</h2>
+      <p class="lead">Every plan has every function and Fill. Pro adds more calls and the smarter model.</p>
+    </div>
+    <div class="toggle-row"><div class="billing-toggle" role="group" aria-label="Billing period for Pro" data-billing="#plans">
+  <button type="button" data-period-btn="monthly" aria-pressed="false">Monthly</button>
+  <button type="button" data-period-btn="yearly" aria-pressed="true">Yearly <span class="save">Save 33%</span></button>
+</div></div>
+<div class="plans" id="plans" data-period="yearly">
+  <article class="plan">
+    <div class="plan-top"><h3>Free</h3></div>
+    <div class="price"><span class="amt">$0</span><span class="per">a month</span></div>
+    <p class="price-note">No time limit.</p>
+    <p class="plan-desc">Everything Tessel does, for lighter use.</p>
+    <ul class="ticks">
+      <li>100 AI calls a month on Tessel</li>
+      <li>Unlimited calls with your own Gemini or OpenAI key</li>
+      <li>All eight functions and Fill</li>
+    </ul>
+    <a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="plan-after">Start here. Upgrade later from the sidebar.</p>
+  </article>
+  <article class="plan is-featured">
+    <div class="plan-top"><h3>Pro</h3><span class="plan-tag">For regular use</span></div>
+    <div class="price only-monthly"><span class="amt">$12</span><span class="per">a month</span></div>
+    <div class="price only-yearly"><span class="amt">$8</span><span class="per">a month</span></div>
+    <p class="price-note only-monthly">Billed monthly.</p>
+    <p class="price-note only-yearly">$96 billed once a year.</p>
+    <p class="plan-desc">For people who work in Sheets every week.</p>
+    <ul class="ticks">
+      <li>5,000 AI calls a month</li>
+      <li>The smarter model option</li>
+      <li>Fill up to 10,000 rows per run</li>
+      <li>Priority support</li>
+    </ul>
+    <a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="plan-after">Install, then choose Upgrade in the Account tab.</p>
+  </article>
+  <article class="plan">
+    <div class="plan-top"><h3>Call pack</h3><span class="plan-tag">One-time</span></div>
+    <div class="price"><span class="amt">$19</span><span class="per">once</span></div>
+    <p class="price-note">No subscription.</p>
+    <p class="plan-desc">For the occasional big job.</p>
+    <ul class="ticks">
+      <li>3,000 AI calls</li>
+      <li>Calls never expire</li>
+      <li>All eight functions and Fill</li>
+    </ul>
+    <a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="plan-after">Buy from the Account tab whenever you need it.</p>
+  </article>
+</div>
+<div class="pricing-fine">
+  <div><b>One call, one cell</b>One call is one cell or one Fill row. Cached repeats are free.</div>
+  <div><b>Recalculation is free</b>The same request in the same sheet within 30 days comes from the cache.</div>
+  <div><b>Paid on the web</b>Secure payments with Stripe Checkout. Nothing is billed through Google.</div>
+</div>
+  </div>
+</section>
+
+<section class="section band" id="privacy" aria-labelledby="priv-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Privacy</p>
+      <h2 class="h2" id="priv-h">Your sheet stays <em>yours</em>.</h2>
+    </div>
+    <div class="facts">
+      <div class="fact"><h3>Used only to answer</h3><p>Cell text sent to the AI is used only to answer that request.</p></div>
+      <div class="fact"><h3>Kept to a minimum</h3><p>Your email, plan, usage counts and a 30-day cache of answers. That's it.</p></div>
+      <div class="fact"><h3>Your key stays yours</h3><p>Own API keys live in your Google account. Those requests go straight from Google to the AI provider.</p></div>
+      <div class="fact"><h3>No ads, no selling</h3><p>We don't show ads and we don't sell data. <a class="link" href="privacy.html">Read the policy</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-wrap">
+    <div>
+      <p class="eyebrow">Questions</p>
+      <h2 class="h2" id="faq-h">Good to <em>know</em>.</h2>
+      <p class="lead" style="margin-top:20px">Something else? Write to <a class="link" href="mailto:support@tessel-ai.com">support@tessel-ai.com</a>.</p>
+    </div>
+    <div class="faq"><details><summary>What counts as an AI call?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>One call is one cell or one Fill row. If a formula recalculates and the request is the same, in the same sheet, within 30 days, the answer comes from the cache and it is free.</p></div></details><details><summary>Will recalculating my sheet use up my calls?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>No. Recalculation never costs twice: repeats of the same request in the same sheet within 30 days are served from the cache at no cost. To freeze results for good, use <b>Extensions › Tessel › Turn AI formulas into values</b>.</p></div></details><details><summary>Can I use my own API key?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes. On the Free plan you can add your own Gemini or OpenAI key in the Account tab for unlimited calls. The key stays in your Google account (Apps Script user properties), and requests made with it go straight from Google to the AI provider.</p></div></details><details><summary>Which AI models does Tessel use?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Tessel uses the Google Gemini API by default, and OpenAI as well. Pro adds a smarter model option for harder jobs.</p></div></details><details><summary>What happens when my free calls run out?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Nothing pops up. Cells that could not run show a short note, and the sidebar shows one calm card with your options: wait for next month, add your own key, buy a call pack, or move to Pro.</p></div></details><details><summary>How do I pay, and is anything billed through Google?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Payments go through Stripe Checkout on the web. Nothing is billed through Google. Open the Account tab in the sidebar and choose Upgrade.</p></div></details><details><summary>How is Fill different from a formula?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Fill runs one instruction on the rows you select and writes plain values, not formulas. Nothing recalculates afterwards, so there is no surprise usage. You can watch the progress and press Stop at any time.</p></div></details><details><summary>What happens to my cell data?<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Cell text sent to the AI is used only to answer the request. Tessel stores your account email, plan, usage counts and a 30-day result cache (a hash of the request plus the answer) so repeats are free. No ads, and no selling data. The <a class="link" href="privacy.html">privacy page</a> has the details.</p></div></details></div>
+  </div>
+</section>
+
+<section class="cta-band band" aria-labelledby="cta-h">
+  <div class="wrap">
+    <svg class="mark-lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg>
+    <h2 class="h2" id="cta-h">Your next column is one <em>formula</em> away.</h2>
+    <p class="lead">Free to start. Works in the spreadsheets you already have.</p>
+    <a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="./" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+        <p>Write what you want. Tessel fills the column.</p>
+      </div>
+      <div class="foot-col"><h2>Product</h2><ul>
+        <li><a href="functions/">Functions</a></li>
+        <li><a href="#fill">Fill</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000">Add to Google Sheets</a></li>
+      </ul></div>
+      <div class="foot-col"><h2>Guides</h2><ul><li><a href="guides/how-to-use-ai-in-google-sheets.html">Use AI in Google Sheets</a></li><li><a href="guides/how-to-categorize-data-in-google-sheets-with-ai.html">Categorize data with AI</a></li><li><a href="guides/how-to-extract-emails-and-names-in-google-sheets.html">Extract emails and names</a></li><li><a href="guides/how-to-translate-a-column-in-google-sheets.html">Translate a column</a></li><li><a href="guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">Product descriptions in bulk</a></li><li><a href="guides/">All guides</a></li></ul></div>
+      <div class="foot-col"><h2>Company</h2><ul>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="mailto:support@tessel-ai.com">support@tessel-ai.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 [Company legal name] LLC, a Wyoming limited liability company.</p>
+      <p>Google Sheets is a trademark of Google LLC. Tessel is an independent product and is not made or endorsed by Google.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

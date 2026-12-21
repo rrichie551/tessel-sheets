@@ -1,0 +1,9 @@
+{
+  "name": "tessel",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix server test && npm --prefix server run typecheck && npm --prefix tests test && node tests/ui/sidebar-test.mjs && node tests/ui/site-test.mjs",
+    "images": "node tests/ui/make-images.mjs",
+    "site": "python3 web-src/build.py"
+  }
+}

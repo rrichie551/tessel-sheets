@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to use AI in Google Sheets (formulas, not copy-paste)</title>
+<meta name="description" content="Three ways to use AI in Google Sheets, from copy-pasting into a chatbot to AI formulas that fill a column. Step-by-step, with examples and real costs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tessel-ai.com/guides/how-to-use-ai-in-google-sheets.html">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tessel">
+<meta property="og:title" content="How to use AI in Google Sheets (formulas, not copy-paste)">
+<meta property="og:description" content="Three ways to use AI in Google Sheets, from copy-pasting into a chatbot to AI formulas that fill a column. Step-by-step, with examples and real costs.">
+<meta property="og:url" content="https://tessel-ai.com/guides/how-to-use-ai-in-google-sheets.html">
+<meta property="og:image" content="https://tessel-ai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessel: a spreadsheet column filling itself with AI answers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(d){var r=d.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;r.className=r.className.replace("no-js","js")+(m?" reduced":" js-anim");})(document);</script>
+<script defer src="../assets/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to use AI in Google Sheets","description":"Three ways to use AI in Google Sheets, from copy-pasting into a chatbot to AI formulas that fill a column. Step-by-step, with examples and real costs.","url":"https://tessel-ai.com/guides/how-to-use-ai-in-google-sheets.html","mainEntityOfPage":"https://tessel-ai.com/guides/how-to-use-ai-in-google-sheets.html","image":"https://tessel-ai.com/og.png","inLanguage":"en","wordCount":1013,"datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"},"publisher":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tessel-ai.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://tessel-ai.com/guides/"},{"@type":"ListItem","position":3,"name":"How to use AI in Google Sheets","item":"https://tessel-ai.com/guides/how-to-use-ai-in-google-sheets.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+    <nav class="nav" aria-label="Main"><a href="../functions/">Functions</a><a href="../guides/" aria-current="page">Guides</a><a href="../pricing.html">Pricing</a><a href="../support.html">Support</a></nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap"><ul><li><a href="../functions/">Functions</a></li><li><a href="../guides/">Guides</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../support.html">Support</a></li></ul><a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <div class="wrap wrap-narrow">
+    <header class="article-head">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="../guides/">Guides</a></li><li><span aria-current="page">Use AI in Google Sheets</span></li></ol></nav>
+      <h1>How to use AI in Google Sheets</h1>
+      <p class="lead">Most people start by pasting cells into a chatbot and pasting the answers back. It works for ten rows. Here is how to make it work for ten thousand, with formulas you already know how to use.</p>
+      <p class="article-meta"><span>Updated <time datetime="2026-12-20">20 December 2026</time></span><span>5 min read</span></p>
+    </header>
+    <hr class="rule">
+    <div class="prose" style="margin-top:48px">
+<p>A spreadsheet is a list of small, repeated jobs: tag this ticket, tidy this name, write a line for this product. AI is good at exactly that kind of job, but only if it runs on every row without you babysitting it. This guide walks through the three ways people bring AI into Google Sheets, what each one costs you in time, and how to get reliable results.</p>
+
+<h2>What AI is actually good at in a sheet</h2>
+<p>Before picking a method, it helps to know which jobs are worth handing over. AI does well when the rule is easy to say but hard to write as a formula:</p>
+<ul>
+  <li><b>Sorting</b> text into categories: support tickets, reviews, leads, survey answers.</li>
+  <li><b>Pulling out</b> one detail from messy text: a company name from a signature, an order number from a message.</li>
+  <li><b>Rewriting</b>: translations, summaries, plain-English versions of jargon.</li>
+  <li><b>Writing</b> first drafts at scale: product descriptions, subject lines, replies.</li>
+</ul>
+<p>It is the wrong tool for arithmetic and lookups. If <code>SUM</code>, <code>XLOOKUP</code> or a pivot table can do it, use them: they are exact, instant and free.</p>
+
+<p class="way">The manual way</p>
+<h2>Copy, paste into a chatbot, paste back</h2>
+<p>The method everyone tries first:</p>
+<ol>
+  <li>Select a column and copy it.</li>
+  <li>Paste it into a chat window with an instruction like <q>categorize each line as Billing, Bug or Feature request</q>.</li>
+  <li>Copy the answer and paste it back next to the original column.</li>
+</ol>
+<p>For a one-off with a few dozen rows this is fine. The trouble starts as the list grows. Long pastes get cut off or summarised, the answer comes back with a row missing and everything below it shifts by one, and blank cells quietly disappear. You end up checking alignment line by line, which is the work you were trying to avoid. And next week, when 200 new rows arrive, you do it all again.</p>
+
+<h3>Writing your own script</h3>
+<p>The next step up is an Apps Script custom function that calls an AI API. It is a real option if you code: open <b>Extensions › Apps Script</b>, write a function that sends the cell to a model and returns the reply, and call it from a cell. In practice you also have to store an API key safely, handle errors and rate limits, and deal with recalculation. Custom functions can run again when their inputs change or the sheet recalculates, and every rerun is another paid request unless you build your own cache.</p>
+
+<p class="way tessel">The Tessel way</p>
+<h2>AI as a formula</h2>
+<p>Tessel is a Google Sheets add-on that gives you AI functions you type like any other formula. Each row gets its own answer, in its own cell, so nothing can drift out of line.</p>
+<ol>
+  <li>Install Tessel from the Google Workspace Marketplace. It appears under <b>Extensions › Tessel</b>.</li>
+  <li>Click an empty cell next to your data and type a formula:</li>
+</ol>
+<pre><code>=TESSEL_CLASSIFY(B2, "Billing, Bug, Feature request")</code></pre>
+<ol start="3">
+  <li>Press Enter, then drag the fill handle (the small square at the cell's bottom-right corner) down the column, or double-click it to fill to the end of your data.</li>
+</ol>
+<p>That is the whole workflow. There are eight functions, each for one kind of job:</p>
+<div class="table-scroll"><table class="data">
+  <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../functions/tessel.html">TESSEL</a></td><td>Any free-form instruction, with cells as context</td></tr>
+    <tr><td><a href="../functions/tessel-extract.html">TESSEL_EXTRACT</a></td><td>Pulls one detail out of text</td></tr>
+    <tr><td><a href="../functions/tessel-classify.html">TESSEL_CLASSIFY</a></td><td>Returns exactly one of your categories</td></tr>
+    <tr><td><a href="../functions/tessel-translate.html">TESSEL_TRANSLATE</a></td><td>Translates into the language you name</td></tr>
+    <tr><td><a href="../functions/tessel-summarize.html">TESSEL_SUMMARIZE</a></td><td>Shortens text, with an optional word limit</td></tr>
+    <tr><td><a href="../functions/tessel-list.html">TESSEL_LIST</a></td><td>Spills a list down a column</td></tr>
+    <tr><td><a href="../functions/tessel-table.html">TESSEL_TABLE</a></td><td>Spills a table with a header row</td></tr>
+    <tr><td><a href="../functions/tessel-formula.html">TESSEL_FORMULA</a></td><td>Writes a Sheets formula from a description</td></tr>
+  </tbody>
+</table></div>
+
+<h3>For big jobs, use Fill</h3>
+<p>Formulas are perfect for a few hundred rows you want to keep live. For a one-time job across thousands of rows, open the sidebar with <b>Extensions › Tessel › Open</b> and use the <b>Fill</b> tab. Pick the target column, write an instruction that refers to other columns by letter or header name, such as <code>Write a one-line description of {{Product}} for {{Audience}}</code>, select the rows and run it. Fill writes plain values rather than formulas, so nothing recalculates later. You can watch the progress and press Stop at any point.</p>
+
+<h3>Recalculation never costs twice</h3>
+<p>When a formula recalculates and the request is the same, in the same sheet, within 30 days, Tessel serves the earlier answer from its cache and it costs nothing. When you are happy with a column, <b>Extensions › Tessel › Turn AI formulas into values</b> freezes the results as plain text so they never run again.</p>
+
+<h2>How to get good results</h2>
+<p>A prompt in a cell works best when it reads like an instruction to a careful assistant:</p>
+<ul>
+  <li><b>Name the format.</b> <q>One sentence</q>, <q>under 20 words</q>, <q>date as YYYY-MM-DD</q>. Vague prompts give uneven columns.</li>
+  <li><b>Use the more specific function.</b> If you want a category, <code>TESSEL_CLASSIFY</code> guarantees one of your labels. A free-form prompt might add commentary.</li>
+  <li><b>Keep the instruction in a cell.</b> Put it in <code>B1</code> and write <code>=TESSEL($B$1, A2)</code>. Improve the wording once and every row follows.</li>
+  <li><b>Check a sample first.</b> Run ten rows, read them, adjust the prompt, then fill the rest.</li>
+</ul>
+
+<h2>What it costs</h2>
+<p>One AI call is one cell or one Fill row, and cached repeats are free. The Free plan includes 100 calls a month, plus unlimited calls if you add your own Gemini or OpenAI API key. Pro is $12 a month (or $96 a year) for 5,000 calls a month, and a one-time pack of 3,000 calls costs $19 and never expires. There are no pop-ups: your usage sits quietly at the bottom of the sidebar. See <a href="../pricing.html">pricing</a> for the details.</p>
+
+<h2>Where to go next</h2>
+<p>Pick the job you do most often and try it on a real column. If it is tagging, read <a href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html">how to categorize data with AI</a>. If it is cleaning up contact lists, start with <a href="../guides/how-to-extract-emails-and-names-in-google-sheets.html">extracting emails and names</a>.</p>
+</div>
+    <section style="margin-top:72px" aria-labelledby="gr-h">
+      <h2 class="sub h3s" id="gr-h" style="margin-bottom:20px">Functions used in this guide</h2>
+      <div class="related"><a class="fn-card" href="../functions/tessel.html"><span class="fn-name">TESSEL</span><p>Ask for anything and get an answer in the cell.</p></a><a class="fn-card" href="../functions/tessel-classify.html"><span class="fn-name">TESSEL_CLASSIFY</span><p>Sort text into your categories. Returns exactly one.</p></a><a class="fn-card" href="../functions/tessel-extract.html"><span class="fn-name">TESSEL_EXTRACT</span><p>Pull one specific detail out of messy text.</p></a></div>
+    </section>
+    <div class="inline-cta" style="margin-top:40px"><div><p class="h3s">Try it on your own sheet.</p><p class="small">Free plan includes 100 AI calls a month.</p></div><a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <section class="wrap wrap-narrow" style="margin-top:72px" aria-labelledby="more-h">
+    <h2 class="h3s" id="more-h" style="margin-bottom:20px">Keep reading</h2>
+    <div class="guide-list"><a class="guide-card" href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html"><h2 style="font-size:1.5rem">How to categorize data in Google Sheets with AI</h2><p>Categorize support tickets, reviews or leads in Google Sheets. Compare keyword formulas with IFS and REGEXMATCH to an AI formula that returns exactly one label.</p></a><a class="guide-card" href="../guides/how-to-extract-emails-and-names-in-google-sheets.html"><h2 style="font-size:1.5rem">How to extract emails and names from text in Google Sheets</h2><p>Extract email addresses, names and company names from messy text in Google Sheets with REGEXEXTRACT, SPLIT and an AI formula. Copyable examples for each.</p></a></div>
+  </section>
+</article>
+<div style="height:var(--section)"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+        <p>Write what you want. Tessel fills the column.</p>
+      </div>
+      <div class="foot-col"><h2>Product</h2><ul>
+        <li><a href="../functions/">Functions</a></li>
+        <li><a href="../#fill">Fill</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000">Add to Google Sheets</a></li>
+      </ul></div>
+      <div class="foot-col"><h2>Guides</h2><ul><li><a href="../guides/how-to-use-ai-in-google-sheets.html">Use AI in Google Sheets</a></li><li><a href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html">Categorize data with AI</a></li><li><a href="../guides/how-to-extract-emails-and-names-in-google-sheets.html">Extract emails and names</a></li><li><a href="../guides/how-to-translate-a-column-in-google-sheets.html">Translate a column</a></li><li><a href="../guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">Product descriptions in bulk</a></li><li><a href="../guides/">All guides</a></li></ul></div>
+      <div class="foot-col"><h2>Company</h2><ul>
+        <li><a href="../support.html">Support</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="mailto:support@tessel-ai.com">support@tessel-ai.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 [Company legal name] LLC, a Wyoming limited liability company.</p>
+      <p>Google Sheets is a trademark of Google LLC. Tessel is an independent product and is not made or endorsed by Google.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

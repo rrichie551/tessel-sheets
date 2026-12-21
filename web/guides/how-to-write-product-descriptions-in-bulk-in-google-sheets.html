@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to write product descriptions in bulk in Google Sheets</title>
+<meta name="description" content="Write hundreds of product descriptions in Google Sheets from your product data: set up the sheet, write one instruction, run it on every row and check quality.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tessel-ai.com/guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tessel">
+<meta property="og:title" content="How to write product descriptions in bulk in Google Sheets">
+<meta property="og:description" content="Write hundreds of product descriptions in Google Sheets from your product data: set up the sheet, write one instruction, run it on every row and check quality.">
+<meta property="og:url" content="https://tessel-ai.com/guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">
+<meta property="og:image" content="https://tessel-ai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessel: a spreadsheet column filling itself with AI answers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(d){var r=d.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;r.className=r.className.replace("no-js","js")+(m?" reduced":" js-anim");})(document);</script>
+<script defer src="../assets/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to write product descriptions in bulk in Google Sheets","description":"Write hundreds of product descriptions in Google Sheets from your product data: set up the sheet, write one instruction, run it on every row and check quality.","url":"https://tessel-ai.com/guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html","mainEntityOfPage":"https://tessel-ai.com/guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html","image":"https://tessel-ai.com/og.png","inLanguage":"en","wordCount":906,"datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"},"publisher":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tessel-ai.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://tessel-ai.com/guides/"},{"@type":"ListItem","position":3,"name":"How to write product descriptions in bulk in Google Sheets","item":"https://tessel-ai.com/guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+    <nav class="nav" aria-label="Main"><a href="../functions/">Functions</a><a href="../guides/" aria-current="page">Guides</a><a href="../pricing.html">Pricing</a><a href="../support.html">Support</a></nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap"><ul><li><a href="../functions/">Functions</a></li><li><a href="../guides/">Guides</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../support.html">Support</a></li></ul><a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <div class="wrap wrap-narrow">
+    <header class="article-head">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="../guides/">Guides</a></li><li><span aria-current="page">Product descriptions in bulk</span></li></ol></nav>
+      <h1>How to write product descriptions in bulk in Google Sheets</h1>
+      <p class="lead">If your catalogue already lives in a spreadsheet, so can its copy. Here is how to turn product attributes into readable descriptions for every row, in your brand&#x27;s voice, without inventing features.</p>
+      <p class="article-meta"><span>Updated <time datetime="2026-12-20">20 December 2026</time></span><span>4 min read</span></p>
+    </header>
+    <hr class="rule">
+    <div class="prose" style="margin-top:48px">
+<p>Most stores keep their catalogue in a spreadsheet long before it reaches a website: names, materials, sizes, the one thing that makes each product different. Writing a description for each row is the slow part. This guide shows how to set up the sheet so the copy writes itself from data you already have, and how to keep quality high when you are producing hundreds of descriptions at once.</p>
+
+<h2>Step 1: set up the columns</h2>
+<p>Good descriptions come from good inputs. Give each fact its own column, with clear headers in row 1:</p>
+<div class="table-scroll"><table class="data">
+  <thead><tr><th><span class="col">A</span>Product</th><th><span class="col">B</span>Material</th><th><span class="col">C</span>Key feature</th><th><span class="col">D</span>For</th></tr></thead>
+  <tbody>
+    <tr><td>Linen sleep mask</td><td>Washed linen</td><td>Adjustable strap, blocks light fully</td><td>Light sleepers</td></tr>
+    <tr><td>Ceramic pour-over set</td><td>Stoneware</td><td>Fits most mugs, dishwasher safe</td><td>Home coffee brewers</td></tr>
+    <tr><td>Wool trail socks</td><td>Merino wool blend</td><td>Cushioned heel, dries quickly</td><td>Hikers</td></tr>
+  </tbody>
+</table></div>
+<p>The more specific the key feature, the less generic the result. <q>Dries quickly</q> gives the writer something to work with; <q>high quality</q> does not.</p>
+
+<p class="way">The manual way</p>
+<h2>Templates with concatenation</h2>
+<p>The formula approach is to stitch the columns into a sentence:</p>
+<pre><code>=A2 & " made from " & LOWER(B2) & ". " & C2 & ". Made for " & LOWER(D2) & "."</code></pre>
+<p>That gives you <q>Linen sleep mask made from washed linen. Adjustable strap, blocks light fully. Made for light sleepers.</q> It is consistent and free, and it is fine for internal feeds. But every description has the same rhythm, the grammar wobbles whenever a cell is phrased differently, and it reads like a spreadsheet. Writing each one by hand reads well but takes several minutes per product, which does not scale past a few dozen.</p>
+
+<p class="way tessel">The Tessel way</p>
+<h2>Step 2: write one instruction</h2>
+<p>Put your instruction in a cell, say <code>G1</code>, so it is easy to refine:</p>
+<blockquote>Write a 35-word product description using only the details given. Warm, plain tone. No exclamation marks, no superlatives like "best" or "ultimate". Mention who it is for.</blockquote>
+<p>Then in E2, with the Tessel add-on installed:</p>
+<pre><code>=TESSEL($G$1, A2, B2, C2, D2)</code></pre>
+<p>The first argument is the instruction; the rest are the cells it should use. The <code>$G$1</code> reference stays fixed as you fill down. For the sleep mask, you get something like:</p>
+<blockquote>Made from soft washed linen, this sleep mask blocks light completely and stays put with an adjustable strap. A simple, comfortable way for light sleepers to get a darker room and a longer night.</blockquote>
+
+<h2>Step 3: test on ten rows, then refine</h2>
+<p>Fill the formula into ten rows and read them as a customer would. Common fixes go into the instruction, not the cells:</p>
+<ul>
+  <li><b>Too long or uneven:</b> give an exact word count.</li>
+  <li><b>Repetitive openings:</b> add <q>Vary the first word; don't start with the product name.</q></li>
+  <li><b>Off-brand words:</b> list the words to avoid.</li>
+  <li><b>Made-up claims:</b> keep <q>using only the details given</q> and make sure your columns hold the facts you want mentioned.</li>
+</ul>
+
+<h2>Step 4: run the whole catalogue with Fill</h2>
+<p>Formulas are handy while you are tuning. For the full run, the sidebar's <b>Fill</b> tab is better. Open <b>Extensions › Tessel › Open</b>, choose column E as the target and write the instruction using header names:</p>
+<pre><code>Write a 35-word description of {{Product}}, made from {{Material}}. Key feature: {{Key feature}}. It is for {{For}}. Use only these details. Warm, plain tone, no exclamation marks.</code></pre>
+<p>Select the rows and run. Fill writes plain values, so the descriptions never recalculate or change on their own, and nothing is used up after the run. A progress bar shows how far it has got, and Stop is always there. Pro handles up to 10,000 rows in a single run.</p>
+
+<h2>Step 5: check quality at scale</h2>
+<p>You cannot read a thousand descriptions closely, but you can let the sheet flag the ones worth reading:</p>
+<ul>
+  <li><b>Length:</b> <code>=LEN(E2)</code> or a word count with <code>=COUNTA(SPLIT(E2, " "))</code>, then sort to find outliers.</li>
+  <li><b>Banned words:</b> <code>=REGEXMATCH(LOWER(E2), "best|ultimate|revolutionary")</code> returns TRUE where a description slipped.</li>
+  <li><b>Spot-check facts:</b> read a random sample against the source columns. A <b>Checked</b> checkbox column keeps track.</li>
+</ul>
+
+<h2>Step 6: reuse the copy</h2>
+<p>Once the long descriptions are right, generate the other fields from them:</p>
+<pre><code>=TESSEL("Write an SEO meta description under 155 characters", E2)
+=TESSEL_SUMMARIZE(E2, 8)
+=TESSEL_TRANSLATE(E2, "German")</code></pre>
+<p>The summary makes a good short subtitle for category pages, and the translation gives you a head start on a new market. See <a href="../guides/how-to-translate-a-column-in-google-sheets.html">how to translate a column</a> for a review workflow.</p>
+
+<h2>What it costs</h2>
+<p>Each description is one AI call, whether it comes from a formula cell or a Fill row. A 500-product catalogue is 500 calls for the long descriptions, and the same again for each extra field you generate. Repeat requests in the same sheet within 30 days are free from the cache. The Free plan includes 100 calls a month, which is plenty for tuning your instruction; a one-time pack of 3,000 calls is $19 and never expires; Pro is $12 a month for 5,000 calls if you do this every week. The <a href="../pricing.html">pricing page</a> has the details.</p>
+
+<h2>Before you publish</h2>
+<p>Freeze the finished column with <b>Extensions › Tessel › Turn AI formulas into values</b> if you used formulas, so your approved copy stays exactly as it is. Then export or sync the sheet to your store as you normally would.</p>
+</div>
+    <section style="margin-top:72px" aria-labelledby="gr-h">
+      <h2 class="sub h3s" id="gr-h" style="margin-bottom:20px">Functions used in this guide</h2>
+      <div class="related"><a class="fn-card" href="../functions/tessel.html"><span class="fn-name">TESSEL</span><p>Ask for anything and get an answer in the cell.</p></a><a class="fn-card" href="../functions/tessel-summarize.html"><span class="fn-name">TESSEL_SUMMARIZE</span><p>Shorten long text to the part that matters.</p></a><a class="fn-card" href="../functions/tessel-translate.html"><span class="fn-name">TESSEL_TRANSLATE</span><p>Translate a cell into any language you name.</p></a></div>
+    </section>
+    <div class="inline-cta" style="margin-top:40px"><div><p class="h3s">Try it on your own sheet.</p><p class="small">Free plan includes 100 AI calls a month.</p></div><a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <section class="wrap wrap-narrow" style="margin-top:72px" aria-labelledby="more-h">
+    <h2 class="h3s" id="more-h" style="margin-bottom:20px">Keep reading</h2>
+    <div class="guide-list"><a class="guide-card" href="../guides/how-to-write-google-sheets-formulas-from-plain-english.html"><h2 style="font-size:1.5rem">How to write Google Sheets formulas from plain English</h2><p>Turn plain-English questions into Google Sheets formulas: SUMIFS, COUNTIFS, XLOOKUP, FILTER and QUERY explained with examples, plus an AI formula writer.</p></a><a class="guide-card" href="../guides/how-to-use-ai-in-google-sheets.html"><h2 style="font-size:1.5rem">How to use AI in Google Sheets</h2><p>Three ways to use AI in Google Sheets, from copy-pasting into a chatbot to AI formulas that fill a column. Step-by-step, with examples and real costs.</p></a></div>
+  </section>
+</article>
+<div style="height:var(--section)"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+        <p>Write what you want. Tessel fills the column.</p>
+      </div>
+      <div class="foot-col"><h2>Product</h2><ul>
+        <li><a href="../functions/">Functions</a></li>
+        <li><a href="../#fill">Fill</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000">Add to Google Sheets</a></li>
+      </ul></div>
+      <div class="foot-col"><h2>Guides</h2><ul><li><a href="../guides/how-to-use-ai-in-google-sheets.html">Use AI in Google Sheets</a></li><li><a href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html">Categorize data with AI</a></li><li><a href="../guides/how-to-extract-emails-and-names-in-google-sheets.html">Extract emails and names</a></li><li><a href="../guides/how-to-translate-a-column-in-google-sheets.html">Translate a column</a></li><li><a href="../guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">Product descriptions in bulk</a></li><li><a href="../guides/">All guides</a></li></ul></div>
+      <div class="foot-col"><h2>Company</h2><ul>
+        <li><a href="../support.html">Support</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="mailto:support@tessel-ai.com">support@tessel-ai.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 [Company legal name] LLC, a Wyoming limited liability company.</p>
+      <p>Google Sheets is a trademark of Google LLC. Tessel is an independent product and is not made or endorsed by Google.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to translate a column in Google Sheets (GOOGLETRANSLATE vs AI)</title>
+<meta name="description" content="Translate a whole column in Google Sheets with GOOGLETRANSLATE or an AI formula. When each one fits, how to translate into several languages at once, and how to review.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tessel-ai.com/guides/how-to-translate-a-column-in-google-sheets.html">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tessel">
+<meta property="og:title" content="How to translate a column in Google Sheets (GOOGLETRANSLATE vs AI)">
+<meta property="og:description" content="Translate a whole column in Google Sheets with GOOGLETRANSLATE or an AI formula. When each one fits, how to translate into several languages at once, and how to review.">
+<meta property="og:url" content="https://tessel-ai.com/guides/how-to-translate-a-column-in-google-sheets.html">
+<meta property="og:image" content="https://tessel-ai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessel: a spreadsheet column filling itself with AI answers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(d){var r=d.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;r.className=r.className.replace("no-js","js")+(m?" reduced":" js-anim");})(document);</script>
+<script defer src="../assets/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to translate a column in Google Sheets","description":"Translate a whole column in Google Sheets with GOOGLETRANSLATE or an AI formula. When each one fits, how to translate into several languages at once, and how to review.","url":"https://tessel-ai.com/guides/how-to-translate-a-column-in-google-sheets.html","mainEntityOfPage":"https://tessel-ai.com/guides/how-to-translate-a-column-in-google-sheets.html","image":"https://tessel-ai.com/og.png","inLanguage":"en","wordCount":752,"datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"},"publisher":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tessel-ai.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://tessel-ai.com/guides/"},{"@type":"ListItem","position":3,"name":"How to translate a column in Google Sheets","item":"https://tessel-ai.com/guides/how-to-translate-a-column-in-google-sheets.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+    <nav class="nav" aria-label="Main"><a href="../functions/">Functions</a><a href="../guides/" aria-current="page">Guides</a><a href="../pricing.html">Pricing</a><a href="../support.html">Support</a></nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap"><ul><li><a href="../functions/">Functions</a></li><li><a href="../guides/">Guides</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../support.html">Support</a></li></ul><a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <div class="wrap wrap-narrow">
+    <header class="article-head">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="../guides/">Guides</a></li><li><span aria-current="page">Translate a column</span></li></ol></nav>
+      <h1>How to translate a column in Google Sheets</h1>
+      <p class="lead">Google Sheets can already translate a cell. Here is how to use the built-in function well, where it falls short, and how to translate with tone, terminology and regional variants when that matters.</p>
+      <p class="article-meta"><span>Updated <time datetime="2026-12-20">20 December 2026</time></span><span>4 min read</span></p>
+    </header>
+    <hr class="rule">
+    <div class="prose" style="margin-top:48px">
+<p>Translating a product catalogue, a set of support macros or survey answers is a classic spreadsheet job: the same small task, repeated down a column. Sheets has a built-in function for it, and for many jobs it is all you need. This guide shows how to use it, then how to handle the cases where you need more control over the result.</p>
+
+<p class="way">The manual way</p>
+<h2>GOOGLETRANSLATE</h2>
+<p>The built-in function takes the text, the source language and the target language as language codes:</p>
+<pre><code>=GOOGLETRANSLATE(A2, "en", "es")
+=GOOGLETRANSLATE(A2, "auto", "de")</code></pre>
+<p><code>"auto"</code> detects the source language, which helps when a column mixes languages. Fill the formula down and the column is translated. It is free and quick, and for short, literal text such as product attributes or menu labels it is often good enough.</p>
+
+<h3>Several languages at once</h3>
+<p>Put language codes across row 1 (<code>es</code>, <code>de</code>, <code>fr</code>) and use mixed references so one formula fills the whole grid:</p>
+<pre><code>=GOOGLETRANSLATE($A2, "en", B$1)</code></pre>
+<p>The <code>$A</code> keeps the source column fixed as you fill right; <code>B$1</code> keeps the language row fixed as you fill down.</p>
+
+<h3>Where it falls short</h3>
+<ul>
+  <li><b>No instructions.</b> You cannot ask for formal or informal address, a friendly tone or a length limit.</li>
+  <li><b>No glossary.</b> Brand names and product terms sometimes get translated when they should stay as they are.</li>
+  <li><b>Language codes, not variants.</b> Getting Brazilian rather than European Portuguese, or a specific regional spelling, is not something you can describe.</li>
+  <li><b>Literal phrasing.</b> Marketing lines and idioms often come out word for word.</li>
+</ul>
+
+<p class="way tessel">The Tessel way</p>
+<h2>TESSEL_TRANSLATE</h2>
+<p>With the Tessel add-on installed, <a href="../functions/tessel-translate.html">TESSEL_TRANSLATE</a> takes the text and a language named in plain words:</p>
+<pre><code>=TESSEL_TRANSLATE(A2, "Spanish")
+=TESSEL_TRANSLATE(A2, "Brazilian Portuguese")</code></pre>
+<p>The same header-row trick works, with language names instead of codes:</p>
+<pre><code>=TESSEL_TRANSLATE($A2, B$1)</code></pre>
+<div class="table-scroll"><table class="data">
+  <thead><tr><th class="rn"></th><th><span class="col">A</span>English</th><th><span class="col">B</span>French</th><th><span class="col">C</span>Japanese</th></tr></thead>
+  <tbody>
+    <tr><td class="rn">2</td><td>Free shipping over $50</td><td>Livraison gratuite dès 50 $</td><td>50ドル以上で送料無料</td></tr>
+    <tr><td class="rn">3</td><td>Back in stock</td><td>De retour en stock</td><td>再入荷しました</td></tr>
+  </tbody>
+</table></div>
+
+<h3>When you need tone or terminology, give instructions</h3>
+<p>For copy where voice matters, use the free-form <a href="../functions/tessel.html">TESSEL</a> function and spell out the rules:</p>
+<pre><code>=TESSEL("Translate into informal Spanish (use tú). Keep the brand name Lumen in English. Keep it under 60 characters.", A2)</code></pre>
+<p>Keep that instruction in a cell, for example <code>F1</code>, and reference it with <code>=TESSEL($F$1, A2)</code>. When the reviewer asks for a change, you edit one cell rather than every formula.</p>
+
+<h3>A simple glossary</h3>
+<p>If certain terms must always be translated a certain way, list them in the instruction: <q>Translate "plan" as "plan", never "abonnement". Translate "workspace" as "espace de travail".</q> A short list of the terms that matter most goes a long way.</p>
+
+<h2>Translating thousands of rows</h2>
+<p>For a one-time job across a large catalogue, the sidebar's <b>Fill</b> tab (<b>Extensions › Tessel › Open</b>) is usually better than a formula. Choose the target column, write an instruction like <code>Translate {{Title}} into German, keeping the brand name unchanged</code>, select the rows and run it. Fill writes plain values, shows progress and has a Stop button. On Pro, a single run handles up to 10,000 rows.</p>
+
+<h2>Review before you publish</h2>
+<p>Machine translation of any kind deserves a human check before customers see it:</p>
+<ol>
+  <li>Add a <b>Reviewed</b> checkbox column (<b>Insert › Checkbox</b>) next to each language.</li>
+  <li>Ask a fluent colleague to read a sample, starting with the longest and most important rows.</li>
+  <li>Fix the instruction rather than individual cells when you see a pattern, such as the wrong level of formality.</li>
+  <li>When a language is approved, freeze it with <b>Extensions › Tessel › Turn AI formulas into values</b> so the reviewed text never changes.</li>
+</ol>
+<p>A useful sanity check is to translate back: <code>=TESSEL_TRANSLATE(B2, "English")</code> in a spare column often surfaces meaning that drifted.</p>
+
+<h2>Cost</h2>
+<p>Each translated cell is one AI call. Translating 300 product titles into three languages is 900 calls. Repeating the same request in the same sheet within 30 days is served from cache and is free, so reopening the sheet does not cost you again. The Free plan covers 100 calls a month, Pro covers 5,000, and a $19 pack of 3,000 calls never expires, which suits a one-off catalogue job. Details are on the <a href="../pricing.html">pricing page</a>.</p>
+
+<h2>Which should you use?</h2>
+<ul>
+  <li><b>Short, literal labels:</b> <code>GOOGLETRANSLATE</code>.</li>
+  <li><b>Customer-facing copy, regional variants or brand terms:</b> <code>TESSEL_TRANSLATE</code>, or <code>TESSEL</code> with your own rules.</li>
+</ul>
+</div>
+    <section style="margin-top:72px" aria-labelledby="gr-h">
+      <h2 class="sub h3s" id="gr-h" style="margin-bottom:20px">Functions used in this guide</h2>
+      <div class="related"><a class="fn-card" href="../functions/tessel-translate.html"><span class="fn-name">TESSEL_TRANSLATE</span><p>Translate a cell into any language you name.</p></a><a class="fn-card" href="../functions/tessel.html"><span class="fn-name">TESSEL</span><p>Ask for anything and get an answer in the cell.</p></a><a class="fn-card" href="../functions/tessel-summarize.html"><span class="fn-name">TESSEL_SUMMARIZE</span><p>Shorten long text to the part that matters.</p></a></div>
+    </section>
+    <div class="inline-cta" style="margin-top:40px"><div><p class="h3s">Try it on your own sheet.</p><p class="small">Free plan includes 100 AI calls a month.</p></div><a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <section class="wrap wrap-narrow" style="margin-top:72px" aria-labelledby="more-h">
+    <h2 class="h3s" id="more-h" style="margin-bottom:20px">Keep reading</h2>
+    <div class="guide-list"><a class="guide-card" href="../guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html"><h2 style="font-size:1.5rem">How to write product descriptions in bulk in Google Sheets</h2><p>Write hundreds of product descriptions in Google Sheets from your product data: set up the sheet, write one instruction, run it on every row and check quality.</p></a><a class="guide-card" href="../guides/how-to-write-google-sheets-formulas-from-plain-english.html"><h2 style="font-size:1.5rem">How to write Google Sheets formulas from plain English</h2><p>Turn plain-English questions into Google Sheets formulas: SUMIFS, COUNTIFS, XLOOKUP, FILTER and QUERY explained with examples, plus an AI formula writer.</p></a></div>
+  </section>
+</article>
+<div style="height:var(--section)"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+        <p>Write what you want. Tessel fills the column.</p>
+      </div>
+      <div class="foot-col"><h2>Product</h2><ul>
+        <li><a href="../functions/">Functions</a></li>
+        <li><a href="../#fill">Fill</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000">Add to Google Sheets</a></li>
+      </ul></div>
+      <div class="foot-col"><h2>Guides</h2><ul><li><a href="../guides/how-to-use-ai-in-google-sheets.html">Use AI in Google Sheets</a></li><li><a href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html">Categorize data with AI</a></li><li><a href="../guides/how-to-extract-emails-and-names-in-google-sheets.html">Extract emails and names</a></li><li><a href="../guides/how-to-translate-a-column-in-google-sheets.html">Translate a column</a></li><li><a href="../guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">Product descriptions in bulk</a></li><li><a href="../guides/">All guides</a></li></ul></div>
+      <div class="foot-col"><h2>Company</h2><ul>
+        <li><a href="../support.html">Support</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="mailto:support@tessel-ai.com">support@tessel-ai.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 [Company legal name] LLC, a Wyoming limited liability company.</p>
+      <p>Google Sheets is a trademark of Google LLC. Tessel is an independent product and is not made or endorsed by Google.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

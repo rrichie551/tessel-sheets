@@ -1,0 +1,30 @@
+name = "tessel-api"
+main = "src/worker.ts"
+compatibility_date = "2024-12-01"
+
+# Create with: npx wrangler d1 create tessel  (then paste the id below)
+[[d1_databases]]
+binding = "DB"
+database_name = "tessel"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]   # daily: delete cache rows older than 30 days
+
+[vars]
+SITE_URL = "https://tessel-ai.com"
+AI_PROVIDER = "gemini"            # gemini | openai | mock
+GEMINI_MODEL_FAST = "gemini-2.5-flash-lite"
+GEMINI_MODEL_SMART = "gemini-2.5-flash"
+OPENAI_MODEL_FAST = "gpt-4o-mini"
+OPENAI_MODEL_SMART = "gpt-4o"
+FREE_MONTHLY_CALLS = "100"
+PRO_MONTHLY_CALLS = "5000"
+PACK_CALLS = "3000"
+# Comma-separated OAuth client IDs of the Apps Script project (Google Cloud > Credentials)
+GOOGLE_CLIENT_IDS = "REPLACE_WITH_APPS_SCRIPT_OAUTH_CLIENT_ID.apps.googleusercontent.com"
+
+# Secrets (set with `npx wrangler secret put NAME`, never commit):
+# GEMINI_API_KEY, OPENAI_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
+# STRIPE_PRICE_PRO_MONTHLY, STRIPE_PRICE_PRO_YEARLY, STRIPE_PRICE_PACK

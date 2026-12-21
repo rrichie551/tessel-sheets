@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TESSEL_LIST: generate lists with AI in Google Sheets</title>
+<meta name="description" content="TESSEL_LIST generates ideas, subject lines or questions in Google Sheets and spills one item per row down the column. Syntax, arguments and three examples.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tessel-ai.com/functions/tessel-list.html">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tessel">
+<meta property="og:title" content="TESSEL_LIST: generate lists with AI in Google Sheets">
+<meta property="og:description" content="TESSEL_LIST generates ideas, subject lines or questions in Google Sheets and spills one item per row down the column. Syntax, arguments and three examples.">
+<meta property="og:url" content="https://tessel-ai.com/functions/tessel-list.html">
+<meta property="og:image" content="https://tessel-ai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessel: a spreadsheet column filling itself with AI answers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(d){var r=d.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;r.className=r.className.replace("no-js","js")+(m?" reduced":" js-anim");})(document);</script>
+<script defer src="../assets/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"TESSEL_LIST: generate lists with AI in Google Sheets","description":"TESSEL_LIST generates ideas, subject lines or questions in Google Sheets and spills one item per row down the column. Syntax, arguments and three examples.","url":"https://tessel-ai.com/functions/tessel-list.html","inLanguage":"en","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"},"publisher":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"},"image":"https://tessel-ai.com/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tessel-ai.com/"},{"@type":"ListItem","position":2,"name":"Functions","item":"https://tessel-ai.com/functions/"},{"@type":"ListItem","position":3,"name":"TESSEL_LIST","item":"https://tessel-ai.com/functions/tessel-list.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+    <nav class="nav" aria-label="Main"><a href="../functions/" aria-current="page">Functions</a><a href="../guides/">Guides</a><a href="../pricing.html">Pricing</a><a href="../support.html">Support</a></nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap"><ul><li><a href="../functions/">Functions</a></li><li><a href="../guides/">Guides</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../support.html">Support</a></li></ul><a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </nav>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <div class="page-head" style="padding-bottom:0"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="../functions/">Functions</a></li><li><span aria-current="page">TESSEL_LIST</span></li></ol></nav></div>
+  <div class="doc">
+    <aside class="doc-nav" aria-label="All functions"><h2>Functions</h2><ul><li><a href="../functions/tessel.html">TESSEL</a></li><li><a href="../functions/tessel-extract.html">TESSEL_EXTRACT</a></li><li><a href="../functions/tessel-classify.html">TESSEL_CLASSIFY</a></li><li><a href="../functions/tessel-translate.html">TESSEL_TRANSLATE</a></li><li><a href="../functions/tessel-summarize.html">TESSEL_SUMMARIZE</a></li><li><a href="../functions/tessel-list.html" aria-current="page">TESSEL_LIST</a></li><li><a href="../functions/tessel-table.html">TESSEL_TABLE</a></li><li><a href="../functions/tessel-formula.html">TESSEL_FORMULA</a></li></ul></aside>
+    <article class="doc-main">
+      <header style="margin-bottom:48px">
+        <h1 class="fn-title"><span class="mono">TESSEL_LIST</span>Generate a list that fills down the column</h1>
+        <p class="lead" style="margin-top:22px">TESSEL_LIST answers with several items and spills them down the column, one per cell. Type it once at the top of an empty column and the rows below fill in.</p>
+      </header>
+      <section aria-labelledby="syn-h">
+        <h2 class="sub" id="syn-h">Syntax</h2>
+        <div class="syntax"><code><span class="t-p">=</span><span class="t-fn">TESSEL_LIST</span><span class="t-p">(prompt, [count])</span></code><button class="copy" type="button" data-copy="=TESSEL_LIST(prompt, [count])" aria-label="Copy syntax">Copy</button></div>
+        <p class="small" style="margin-top:14px">Results spill into the empty cells below the formula.</p>
+        <div class="table-scroll" style="margin-top:28px"><table class="args"><thead><tr><th scope="col">Argument</th><th scope="col">Required</th><th scope="col">What it is</th></tr></thead><tbody><tr><td>prompt</td><td>Required</td><td>What to list, in plain words. A cell reference works too.</td></tr><tr><td>count</td><td>Optional</td><td>How many items you want, such as 10.</td></tr></tbody></table></div>
+      </section>
+      <section aria-labelledby="ex-h">
+        <h2 class="sub" id="ex-h">Examples</h2>
+        <div class="example">
+  <div class="example-head"><h3>Blog post ideas</h3><p>Start a content plan from one cell.</p></div>
+  <p class="formula"><span class="cell">A2</span><code><span class="t-p">=</span><span class="t-fn">TESSEL_LIST</span><span class="t-p">(</span><span class="t-str">&quot;Blog post ideas about brewing coffee at home&quot;</span><span class="t-p">, 5)</span></code></p>
+  <div class="table-scroll"><table class="data"><thead><tr><th class="rn" scope="col"><span class="sr-only">Row</span></th><th scope="col" class="o"><span class="col">A</span>Ideas</th></tr></thead><tbody><tr><td class="rn">2</td><td class="o">Why your grinder matters more than your machine</td></tr><tr><td class="rn">3</td><td class="o">A beginner&#x27;s guide to pour-over ratios</td></tr><tr><td class="rn">4</td><td class="o">Storing beans: what actually keeps them fresh</td></tr><tr><td class="rn">5</td><td class="o">Five mistakes that make home espresso bitter</td></tr><tr><td class="rn">6</td><td class="o">Water: the ingredient everyone forgets</td></tr></tbody></table></div>
+</div><div class="example">
+  <div class="example-head"><h3>Email subject lines to test</h3><p>Get options for an A/B test without staring at a blank cell.</p></div>
+  <p class="formula"><span class="cell">A2</span><code><span class="t-p">=</span><span class="t-fn">TESSEL_LIST</span><span class="t-p">(</span><span class="t-str">&quot;Subject lines for a spring sale email, under 45 characters&quot;</span><span class="t-p">, 4)</span></code></p>
+  <div class="table-scroll"><table class="data"><thead><tr><th class="rn" scope="col"><span class="sr-only">Row</span></th><th scope="col" class="o"><span class="col">A</span>Subject lines</th></tr></thead><tbody><tr><td class="rn">2</td><td class="o">Spring is here, and so is 20% off</td></tr><tr><td class="rn">3</td><td class="o">Fresh season, fresh prices</td></tr><tr><td class="rn">4</td><td class="o">Your spring refresh starts today</td></tr><tr><td class="rn">5</td><td class="o">Three days of spring savings</td></tr></tbody></table></div>
+</div><div class="example">
+  <div class="example-head"><h3>Interview questions for each role</h3><p>Point it at a role in another cell and copy the formula across for each role.</p></div>
+  <p class="formula"><span class="cell">B2</span><code><span class="t-p">=</span><span class="t-fn">TESSEL_LIST</span><span class="t-p">(</span><span class="t-str">&quot;Interview questions for a &quot;</span><span class="t-p"> &amp; </span><span class="t-ref">B1</span><span class="t-p">, 3)</span></code></p>
+  <div class="table-scroll"><table class="data"><thead><tr><th class="rn" scope="col"><span class="sr-only">Row</span></th><th scope="col" class="o"><span class="col">B</span>Customer support lead</th></tr></thead><tbody><tr><td class="rn">2</td><td class="o">Tell me about a time you turned an angry customer around.</td></tr><tr><td class="rn">3</td><td class="o">How do you decide what goes into a macro and what stays personal?</td></tr><tr><td class="rn">4</td><td class="o">Which support metric do you trust least, and why?</td></tr></tbody></table></div>
+</div>
+      </section>
+      <section aria-labelledby="tips-h">
+        <h2 class="sub" id="tips-h">Tips</h2>
+        <ul class="tips"><li data-n="01"><b>Leave room below.</b> The list needs empty cells to spill into. If something is in the way, Sheets shows #REF! until you clear the space.</li><li data-n="02"><b>Spill across instead.</b> Wrap it in TRANSPOSE, as in =TRANSPOSE(TESSEL_LIST(&quot;...&quot;, 5)), to fill a row instead of a column.</li><li data-n="03"><b>Set the count.</b> A count keeps the list a predictable size, which matters when other formulas point at those cells.</li></ul>
+      </section>
+      <section aria-labelledby="rel-h">
+        <h2 class="sub" id="rel-h">Related functions</h2>
+        <div class="related"><a class="fn-card" href="../functions/tessel-table.html"><span class="fn-name">TESSEL_TABLE</span><p>Generate a whole table, header row included.</p></a><a class="fn-card" href="../functions/tessel.html"><span class="fn-name">TESSEL</span><p>Ask for anything and get an answer in the cell.</p></a><a class="fn-card" href="../functions/tessel-formula.html"><span class="fn-name">TESSEL_FORMULA</span><p>Describe a calculation, get the Sheets formula.</p></a></div>
+      </section>
+      <section>
+        <div class="inline-cta"><div><p class="h3s">Try TESSEL_LIST on your own data.</p><p class="small">Free plan includes 100 AI calls a month.</p></div><a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </section>
+    </article>
+  </div>
+</div>
+<div style="height:var(--section)"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+        <p>Write what you want. Tessel fills the column.</p>
+      </div>
+      <div class="foot-col"><h2>Product</h2><ul>
+        <li><a href="../functions/">Functions</a></li>
+        <li><a href="../#fill">Fill</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000">Add to Google Sheets</a></li>
+      </ul></div>
+      <div class="foot-col"><h2>Guides</h2><ul><li><a href="../guides/how-to-use-ai-in-google-sheets.html">Use AI in Google Sheets</a></li><li><a href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html">Categorize data with AI</a></li><li><a href="../guides/how-to-extract-emails-and-names-in-google-sheets.html">Extract emails and names</a></li><li><a href="../guides/how-to-translate-a-column-in-google-sheets.html">Translate a column</a></li><li><a href="../guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">Product descriptions in bulk</a></li><li><a href="../guides/">All guides</a></li></ul></div>
+      <div class="foot-col"><h2>Company</h2><ul>
+        <li><a href="../support.html">Support</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="mailto:support@tessel-ai.com">support@tessel-ai.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 [Company legal name] LLC, a Wyoming limited liability company.</p>
+      <p>Google Sheets is a trademark of Google LLC. Tessel is an independent product and is not made or endorsed by Google.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

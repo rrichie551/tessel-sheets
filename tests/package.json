@@ -1,0 +1,17 @@
+{
+  "name": "tessel-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "ui": "node ui/sidebar-test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@sparticuz/chromium": "^158.0.1",
+    "puppeteer-core": "^26.3.0",
+    "vitest": "^2.1.0"
+  }
+}

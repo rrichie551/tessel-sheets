@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to write Google Sheets formulas from plain English</title>
+<meta name="description" content="Turn plain-English questions into Google Sheets formulas: SUMIFS, COUNTIFS, XLOOKUP, FILTER and QUERY explained with examples, plus an AI formula writer.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tessel-ai.com/guides/how-to-write-google-sheets-formulas-from-plain-english.html">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tessel">
+<meta property="og:title" content="How to write Google Sheets formulas from plain English">
+<meta property="og:description" content="Turn plain-English questions into Google Sheets formulas: SUMIFS, COUNTIFS, XLOOKUP, FILTER and QUERY explained with examples, plus an AI formula writer.">
+<meta property="og:url" content="https://tessel-ai.com/guides/how-to-write-google-sheets-formulas-from-plain-english.html">
+<meta property="og:image" content="https://tessel-ai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessel: a spreadsheet column filling itself with AI answers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(d){var r=d.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;r.className=r.className.replace("no-js","js")+(m?" reduced":" js-anim");})(document);</script>
+<script defer src="../assets/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to write Google Sheets formulas from plain English","description":"Turn plain-English questions into Google Sheets formulas: SUMIFS, COUNTIFS, XLOOKUP, FILTER and QUERY explained with examples, plus an AI formula writer.","url":"https://tessel-ai.com/guides/how-to-write-google-sheets-formulas-from-plain-english.html","mainEntityOfPage":"https://tessel-ai.com/guides/how-to-write-google-sheets-formulas-from-plain-english.html","image":"https://tessel-ai.com/og.png","inLanguage":"en","wordCount":820,"datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"},"publisher":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tessel-ai.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://tessel-ai.com/guides/"},{"@type":"ListItem","position":3,"name":"How to write Google Sheets formulas from plain English","item":"https://tessel-ai.com/guides/how-to-write-google-sheets-formulas-from-plain-english.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+    <nav class="nav" aria-label="Main"><a href="../functions/">Functions</a><a href="../guides/" aria-current="page">Guides</a><a href="../pricing.html">Pricing</a><a href="../support.html">Support</a></nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap"><ul><li><a href="../functions/">Functions</a></li><li><a href="../guides/">Guides</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../support.html">Support</a></li></ul><a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <div class="wrap wrap-narrow">
+    <header class="article-head">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="../guides/">Guides</a></li><li><span aria-current="page">Formulas from plain English</span></li></ol></nav>
+      <h1>How to write Google Sheets formulas from plain English</h1>
+      <p class="lead">Most spreadsheet questions are easy to say and annoying to write. Here is a phrasebook from everyday questions to the formulas that answer them, and how to get a formula written for you when the phrasebook runs out.</p>
+      <p class="article-meta"><span>Updated <time datetime="2026-12-20">20 December 2026</time></span><span>4 min read</span></p>
+    </header>
+    <hr class="rule">
+    <div class="prose" style="margin-top:48px">
+<p>You know what you want: <q>total sales for the West region last month</q>. Turning that into <code>SUMIFS</code> with the arguments in the right order is the slow part. This guide gives you a translation table for the questions people ask most, explains the handful of functions that cover nearly all of them, and shows how to have Tessel write the formula when you are stuck.</p>
+
+<p class="way">The manual way</p>
+<h2>Learn the six functions that answer most questions</h2>
+<p>A surprising share of everyday spreadsheet questions are answered by six functions. Learn their shape once and you will recognise them everywhere.</p>
+
+<h3>SUMIFS and COUNTIFS: totals and counts with conditions</h3>
+<pre><code>=SUMIFS(sum_range, criteria_range1, criterion1, [criteria_range2, criterion2, ...])
+=COUNTIFS(criteria_range1, criterion1, [criteria_range2, criterion2, ...])</code></pre>
+<p>Note that <code>SUMIFS</code> puts the range being added up first. Criteria can be text (<code>"West"</code>), comparisons (<code>"&gt;1000"</code>) or a cell (<code>F1</code>).</p>
+
+<h3>XLOOKUP: find a value in another table</h3>
+<pre><code>=XLOOKUP(search_key, lookup_range, result_range, [missing_value])</code></pre>
+<p>It is easier to read than <code>VLOOKUP</code> because you point at the column to search and the column to return, rather than counting column numbers.</p>
+
+<h3>FILTER: return the rows that match</h3>
+<pre><code>=FILTER(range, condition1, [condition2, ...])</code></pre>
+<p>Conditions are ranges compared to something, like <code>D2:D200="Open"</code>. Several conditions mean all must be true.</p>
+
+<h3>UNIQUE and QUERY</h3>
+<p><code>=UNIQUE(A2:A)</code> removes duplicates. <code>QUERY</code> runs a small SQL-like language over a range, which is handy for grouped summaries:</p>
+<pre><code>=QUERY(A1:D, "select B, sum(D) where C = 'Paid' group by B", 1)</code></pre>
+
+<h2>A phrasebook from questions to formulas</h2>
+<p>Assume a sheet with Date in A, Region in B, Status in C and Amount in D, with headers in row 1.</p>
+<div class="table-scroll"><table class="data">
+  <thead><tr><th>You want</th><th>Formula</th></tr></thead>
+  <tbody>
+    <tr><td>Total amount for West</td><td><code>=SUMIFS(D:D, B:B, "West")</code></td></tr>
+    <tr><td>Total for West where status is Paid</td><td><code>=SUMIFS(D:D, B:B, "West", C:C, "Paid")</code></td></tr>
+    <tr><td>How many orders are over 1,000</td><td><code>=COUNTIFS(D:D, "&gt;1000")</code></td></tr>
+    <tr><td>Orders since 1 March 2026</td><td><code>=COUNTIFS(A:A, "&gt;="&amp;DATE(2026,3,1))</code></td></tr>
+    <tr><td>Average order for Paid</td><td><code>=AVERAGEIFS(D:D, C:C, "Paid")</code></td></tr>
+    <tr><td>All Open rows</td><td><code>=FILTER(A2:D, C2:C="Open")</code></td></tr>
+    <tr><td>List of regions, no repeats</td><td><code>=UNIQUE(B2:B)</code></td></tr>
+    <tr><td>Days since the date in A2</td><td><code>=TODAY()-A2</code></td></tr>
+  </tbody>
+</table></div>
+<p>Two habits prevent most errors. Keep ranges the same size inside one formula (<code>D2:D200</code> with <code>B2:B200</code>, not <code>B2:B300</code>), and put text criteria in double quotes.</p>
+
+<h3>When the phrasebook isn't enough</h3>
+<p>Real questions come with twists: the data is on another tab, dates are stored as text, blanks should count as zero, or the answer needs two functions nested together. That is when people search help pages, copy something close and adjust it until it works.</p>
+
+<p class="way tessel">The Tessel way</p>
+<h2>Describe it, get the formula</h2>
+<p><a href="../functions/tessel-formula.html">TESSEL_FORMULA</a> takes a description and returns a Sheets formula as text:</p>
+<pre><code>=TESSEL_FORMULA("Total of column D where column B is West and column C is Paid")</code></pre>
+<p>returns</p>
+<pre><code>=SUMIFS(D:D, B:B, "West", C:C, "Paid")</code></pre>
+<p>The result is plain text on purpose. Nothing runs until you copy it into the cell where you want the answer, which gives you a moment to read it. A good pattern is to keep a small <q>formula helper</q> column: descriptions in A, <code>=TESSEL_FORMULA(A2)</code> in B, and you paste the ones you like into your real sheet.</p>
+
+<h3>How to describe a formula well</h3>
+<ul>
+  <li><b>Name the ranges.</b> <q>Column D</q>, <q>A2:A500</q>, <q>the Orders tab, columns A to F</q>. Without them you get a formula with guessed references.</li>
+  <li><b>State every condition.</b> <q>where status is Paid and the date is in 2026</q> is better than <q>paid orders this year</q>.</li>
+  <li><b>Say what to do with edge cases.</b> <q>show blank instead of an error if there is no match</q> gets you an <code>IFERROR</code> or a missing value argument.</li>
+  <li><b>Say where it will live.</b> <q>a formula for E2 that I will fill down</q> helps it choose between relative and absolute references.</li>
+</ul>
+
+<h3>Check the formula before you rely on it</h3>
+<ol>
+  <li>Paste it into the target cell.</li>
+  <li>Test it on a case you can verify by eye, such as a filter view with the same conditions.</li>
+  <li>Fill down and look at the first and last rows to make sure references moved as expected.</li>
+</ol>
+
+<h2>Understand a formula you inherited</h2>
+<p>The reverse question comes up just as often: what does this formula do? <code>FORMULATEXT</code> returns a cell's formula as text, so you can ask for an explanation in the next column:</p>
+<pre><code>=TESSEL("Explain what this Google Sheets formula does in one plain sentence", FORMULATEXT(B2))</code></pre>
+<p>This is a quick way to document a sheet before you hand it over.</p>
+
+<h2>Build the habit</h2>
+<p>Every formula Tessel writes uses ordinary Sheets functions, so each one you paste is one you can write yourself next time. After a few weeks most people find they reach for the description less and the phrasebook more, which is the point. When you do need help, one formula request is one AI call, and the Free plan includes 100 a month.</p>
+</div>
+    <section style="margin-top:72px" aria-labelledby="gr-h">
+      <h2 class="sub h3s" id="gr-h" style="margin-bottom:20px">Functions used in this guide</h2>
+      <div class="related"><a class="fn-card" href="../functions/tessel-formula.html"><span class="fn-name">TESSEL_FORMULA</span><p>Describe a calculation, get the Sheets formula.</p></a><a class="fn-card" href="../functions/tessel-table.html"><span class="fn-name">TESSEL_TABLE</span><p>Generate a whole table, header row included.</p></a><a class="fn-card" href="../functions/tessel.html"><span class="fn-name">TESSEL</span><p>Ask for anything and get an answer in the cell.</p></a></div>
+    </section>
+    <div class="inline-cta" style="margin-top:40px"><div><p class="h3s">Try it on your own sheet.</p><p class="small">Free plan includes 100 AI calls a month.</p></div><a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <section class="wrap wrap-narrow" style="margin-top:72px" aria-labelledby="more-h">
+    <h2 class="h3s" id="more-h" style="margin-bottom:20px">Keep reading</h2>
+    <div class="guide-list"><a class="guide-card" href="../guides/how-to-use-ai-in-google-sheets.html"><h2 style="font-size:1.5rem">How to use AI in Google Sheets</h2><p>Three ways to use AI in Google Sheets, from copy-pasting into a chatbot to AI formulas that fill a column. Step-by-step, with examples and real costs.</p></a><a class="guide-card" href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html"><h2 style="font-size:1.5rem">How to categorize data in Google Sheets with AI</h2><p>Categorize support tickets, reviews or leads in Google Sheets. Compare keyword formulas with IFS and REGEXMATCH to an AI formula that returns exactly one label.</p></a></div>
+  </section>
+</article>
+<div style="height:var(--section)"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+        <p>Write what you want. Tessel fills the column.</p>
+      </div>
+      <div class="foot-col"><h2>Product</h2><ul>
+        <li><a href="../functions/">Functions</a></li>
+        <li><a href="../#fill">Fill</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000">Add to Google Sheets</a></li>
+      </ul></div>
+      <div class="foot-col"><h2>Guides</h2><ul><li><a href="../guides/how-to-use-ai-in-google-sheets.html">Use AI in Google Sheets</a></li><li><a href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html">Categorize data with AI</a></li><li><a href="../guides/how-to-extract-emails-and-names-in-google-sheets.html">Extract emails and names</a></li><li><a href="../guides/how-to-translate-a-column-in-google-sheets.html">Translate a column</a></li><li><a href="../guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">Product descriptions in bulk</a></li><li><a href="../guides/">All guides</a></li></ul></div>
+      <div class="foot-col"><h2>Company</h2><ul>
+        <li><a href="../support.html">Support</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="mailto:support@tessel-ai.com">support@tessel-ai.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 [Company legal name] LLC, a Wyoming limited liability company.</p>
+      <p>Google Sheets is a trademark of Google LLC. Tessel is an independent product and is not made or endorsed by Google.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

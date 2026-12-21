@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to categorize data in Google Sheets with AI</title>
+<meta name="description" content="Categorize support tickets, reviews or leads in Google Sheets. Compare keyword formulas with IFS and REGEXMATCH to an AI formula that returns exactly one label.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tessel-ai.com/guides/how-to-categorize-data-in-google-sheets-with-ai.html">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tessel">
+<meta property="og:title" content="How to categorize data in Google Sheets with AI">
+<meta property="og:description" content="Categorize support tickets, reviews or leads in Google Sheets. Compare keyword formulas with IFS and REGEXMATCH to an AI formula that returns exactly one label.">
+<meta property="og:url" content="https://tessel-ai.com/guides/how-to-categorize-data-in-google-sheets-with-ai.html">
+<meta property="og:image" content="https://tessel-ai.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessel: a spreadsheet column filling itself with AI answers.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(d){var r=d.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;r.className=r.className.replace("no-js","js")+(m?" reduced":" js-anim");})(document);</script>
+<script defer src="../assets/site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to categorize data in Google Sheets with AI","description":"Categorize support tickets, reviews or leads in Google Sheets. Compare keyword formulas with IFS and REGEXMATCH to an AI formula that returns exactly one label.","url":"https://tessel-ai.com/guides/how-to-categorize-data-in-google-sheets-with-ai.html","mainEntityOfPage":"https://tessel-ai.com/guides/how-to-categorize-data-in-google-sheets-with-ai.html","image":"https://tessel-ai.com/og.png","inLanguage":"en","wordCount":938,"datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"},"publisher":{"@type":"Organization","name":"Tessel","url":"https://tessel-ai.com/","logo":"https://tessel-ai.com/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tessel-ai.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://tessel-ai.com/guides/"},{"@type":"ListItem","position":3,"name":"How to categorize data in Google Sheets with AI","item":"https://tessel-ai.com/guides/how-to-categorize-data-in-google-sheets-with-ai.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+    <nav class="nav" aria-label="Main"><a href="../functions/">Functions</a><a href="../guides/" aria-current="page">Guides</a><a href="../pricing.html">Pricing</a><a href="../support.html">Support</a></nav>
+    <a class="btn btn-primary btn-sm header-cta" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="i-close" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap"><ul><li><a href="../functions/">Functions</a></li><li><a href="../guides/">Guides</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../support.html">Support</a></li></ul><a class="btn btn-primary btn-lg" href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <div class="wrap wrap-narrow">
+    <header class="article-head">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../">Home</a></li><li><a href="../guides/">Guides</a></li><li><span aria-current="page">Categorize data with AI</span></li></ol></nav>
+      <h1>How to categorize data in Google Sheets with AI</h1>
+      <p class="lead">Tagging rows by hand is slow and keyword rules miss half the cases. Here is how to sort any text column into clean categories you can count, filter and pivot.</p>
+      <p class="article-meta"><span>Updated <time datetime="2026-12-20">20 December 2026</time></span><span>4 min read</span></p>
+    </header>
+    <hr class="rule">
+    <div class="prose" style="margin-top:48px">
+<p>Categories turn a wall of text into something you can measure. Once every support ticket says Billing, Bug or Feature request, you can count them, chart the week and route them to the right person. The hard part is getting the label onto each row. This guide covers the two classic approaches and then the AI approach, with a worked example you can copy.</p>
+
+<h2>The example</h2>
+<p>Say column B holds support messages exported from your help desk, and you want column C to say which kind of request each one is:</p>
+<div class="table-scroll"><table class="data">
+  <thead><tr><th class="rn"></th><th><span class="col">B</span>Message</th><th><span class="col">C</span>Category</th></tr></thead>
+  <tbody>
+    <tr><td class="rn">2</td><td>I was charged twice this month</td><td>Billing</td></tr>
+    <tr><td class="rn">3</td><td>Export does nothing when I click it on Safari</td><td>Bug</td></tr>
+    <tr><td class="rn">4</td><td>Could you add a dark mode?</td><td>Feature request</td></tr>
+    <tr><td class="rn">5</td><td>Why did my card get declined at renewal?</td><td>Billing</td></tr>
+  </tbody>
+</table></div>
+
+<p class="way">The manual way, part one</p>
+<h2>Tag by hand with a dropdown</h2>
+<p>For a small list, a dropdown keeps labels consistent:</p>
+<ol>
+  <li>Select column C.</li>
+  <li>Open <b>Data › Data validation</b> and add a rule with the criteria <b>Dropdown</b>.</li>
+  <li>Enter your labels: Billing, Bug, Feature request, Other.</li>
+  <li>Read each message and pick a label.</li>
+</ol>
+<p>The dropdown stops typos like <q>Biling</q> from splitting your counts, which matters more than people expect. The cost is your time: at a few seconds per row, a thousand rows is most of an afternoon, every time a new export comes in.</p>
+
+<p class="way">The manual way, part two</p>
+<h2>Keyword rules with IFS and REGEXMATCH</h2>
+<p>The next idea is to write rules. If the message mentions <q>charge</q>, <q>invoice</q> or <q>refund</q>, call it Billing, and so on:</p>
+<pre><code>=IFS(
+  REGEXMATCH(LOWER(B2), "charge|invoice|refund|card|billing"), "Billing",
+  REGEXMATCH(LOWER(B2), "error|crash|broken|does nothing|bug"), "Bug",
+  REGEXMATCH(LOWER(B2), "could you add|would love|feature|wish"), "Feature request",
+  TRUE, "Other"
+)</code></pre>
+<p>This is fast, free and fully predictable, and for very regular text (system emails, form submissions with fixed options) it is the right answer. For text that people write, it breaks in familiar ways:</p>
+<ul>
+  <li><q>Why did my card get declined?</q> works, but <q>I can't pay, the checkout keeps spinning</q> is a Bug about Billing and matches neither rule.</li>
+  <li>The order of the rules decides ties, so <q>refund for the broken export</q> becomes Billing even if your team would call it a Bug.</li>
+  <li>Every new phrasing means another keyword, and the formula grows until nobody wants to touch it.</li>
+</ul>
+
+<p class="way tessel">The Tessel way</p>
+<h2>Classify with one formula</h2>
+<p>With the Tessel add-on installed, click C2 and type:</p>
+<pre><code>=TESSEL_CLASSIFY(B2, "Billing, Bug, Feature request, Other")</code></pre>
+<p>Fill it down the column. <a href="../functions/tessel-classify.html">TESSEL_CLASSIFY</a> reads the meaning of each message rather than matching words, and it always returns exactly one of the labels you gave it. That guarantee is what makes the column useful: no commentary, no new labels invented on the fly, nothing that breaks a count.</p>
+
+<h3>Keep the labels in a range</h3>
+<p>For more than five or six categories, put them in cells, say <code>F2:F9</code>, and point the formula at the range:</p>
+<pre><code>=TESSEL_CLASSIFY(B2, $F$2:$F$9)</code></pre>
+<p>The dollar signs lock the range so it does not shift as you fill down. To change a label, edit the cell; results that run after the change use the new list.</p>
+
+<h3>Count and chart the result</h3>
+<p>Because every row holds one of your labels, the usual tools just work:</p>
+<pre><code>=COUNTIF(C:C, "Billing")
+=QUERY(B2:C, "select C, count(B) where C is not null group by C order by count(B) desc", 0)</code></pre>
+<p>Or select the data and use <b>Insert › Pivot table</b> with Category as the rows and a count of Message as the values.</p>
+
+<h2>Designing categories that work</h2>
+<p>Most accuracy problems are really category problems. A few rules of thumb:</p>
+<ul>
+  <li><b>Make them mutually exclusive.</b> <q>Bug</q> and <q>Problem</q> overlap; <q>Bug</q> and <q>Billing</q> do not. If you struggle to decide between two labels yourself, the model will too.</li>
+  <li><b>Always include an exit.</b> An <q>Other</q> label gives odd rows an honest place to land instead of being forced into the nearest fit. Review that bucket now and then; it tells you which category is missing.</li>
+  <li><b>Use your team's words.</b> If the help desk calls it <q>Account access</q>, use that, not <q>Login issues</q>, so the labels map straight onto how you route work.</li>
+  <li><b>Split two questions into two columns.</b> Topic and sentiment are different questions. Classify topic in C and <code>"Positive, Neutral, Negative"</code> in D rather than inventing combined labels.</li>
+</ul>
+
+<h2>Check before you trust</h2>
+<p>Run the formula on 20 rows first and read them. If two labels are being confused, tighten their names or add a clearer one. Once the sample looks right, fill the rest. For exports in the thousands, the <b>Fill</b> tab in the sidebar (<b>Extensions › Tessel › Open</b>) runs the same instruction on the rows you select and writes plain values, with a progress bar and a Stop button.</p>
+
+<h2>Keep results stable</h2>
+<p>Repeating the same request in the same sheet within 30 days is served from Tessel's cache and costs nothing, so recalculation never charges you twice. When a batch is done, <b>Extensions › Tessel › Turn AI formulas into values</b> freezes the labels as plain text, which is also the right move before you share the sheet or archive the month.</p>
+
+<h2>Which approach should you use?</h2>
+<ul>
+  <li><b>Under 50 rows, once:</b> a dropdown and ten minutes.</li>
+  <li><b>Machine-generated text with fixed wording:</b> <code>IFS</code> with <code>REGEXMATCH</code>.</li>
+  <li><b>Anything people wrote, or anything that repeats every week:</b> <code>TESSEL_CLASSIFY</code>.</li>
+</ul>
+<p>A good next step is pairing labels with a short summary of each message using <a href="../functions/tessel-summarize.html">TESSEL_SUMMARIZE</a>, which turns a raw export into a triage view you can read in a minute.</p>
+</div>
+    <section style="margin-top:72px" aria-labelledby="gr-h">
+      <h2 class="sub h3s" id="gr-h" style="margin-bottom:20px">Functions used in this guide</h2>
+      <div class="related"><a class="fn-card" href="../functions/tessel-classify.html"><span class="fn-name">TESSEL_CLASSIFY</span><p>Sort text into your categories. Returns exactly one.</p></a><a class="fn-card" href="../functions/tessel-summarize.html"><span class="fn-name">TESSEL_SUMMARIZE</span><p>Shorten long text to the part that matters.</p></a><a class="fn-card" href="../functions/tessel-extract.html"><span class="fn-name">TESSEL_EXTRACT</span><p>Pull one specific detail out of messy text.</p></a></div>
+    </section>
+    <div class="inline-cta" style="margin-top:40px"><div><p class="h3s">Try it on your own sheet.</p><p class="small">Free plan includes 100 AI calls a month.</p></div><a class="btn btn-primary " href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000" data-cta>Add to Google Sheets<svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <section class="wrap wrap-narrow" style="margin-top:72px" aria-labelledby="more-h">
+    <h2 class="h3s" id="more-h" style="margin-bottom:20px">Keep reading</h2>
+    <div class="guide-list"><a class="guide-card" href="../guides/how-to-extract-emails-and-names-in-google-sheets.html"><h2 style="font-size:1.5rem">How to extract emails and names from text in Google Sheets</h2><p>Extract email addresses, names and company names from messy text in Google Sheets with REGEXEXTRACT, SPLIT and an AI formula. Copyable examples for each.</p></a><a class="guide-card" href="../guides/how-to-translate-a-column-in-google-sheets.html"><h2 style="font-size:1.5rem">How to translate a column in Google Sheets</h2><p>Translate a whole column in Google Sheets with GOOGLETRANSLATE or an AI formula. When each one fits, how to translate into several languages at once, and how to review.</p></a></div>
+  </section>
+</article>
+<div style="height:var(--section)"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="Tessel home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.6" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="13.1" y="2.6" width="8.3" height="8.3" rx="2.2"/><rect x="2.6" y="13.1" width="8.3" height="8.3" rx="2.2"/></g><rect x="13.1" y="13.1" width="8.3" height="8.3" rx="2.2" fill="#2F5D46" stroke="#2F5D46" stroke-width="1.25"/></svg><span class="brand-word">Tessel</span></a>
+        <p>Write what you want. Tessel fills the column.</p>
+      </div>
+      <div class="foot-col"><h2>Product</h2><ul>
+        <li><a href="../functions/">Functions</a></li>
+        <li><a href="../#fill">Fill</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="https://workspace.google.com/marketplace/app/tessel_ai_formulas_for_sheets/000000000000">Add to Google Sheets</a></li>
+      </ul></div>
+      <div class="foot-col"><h2>Guides</h2><ul><li><a href="../guides/how-to-use-ai-in-google-sheets.html">Use AI in Google Sheets</a></li><li><a href="../guides/how-to-categorize-data-in-google-sheets-with-ai.html">Categorize data with AI</a></li><li><a href="../guides/how-to-extract-emails-and-names-in-google-sheets.html">Extract emails and names</a></li><li><a href="../guides/how-to-translate-a-column-in-google-sheets.html">Translate a column</a></li><li><a href="../guides/how-to-write-product-descriptions-in-bulk-in-google-sheets.html">Product descriptions in bulk</a></li><li><a href="../guides/">All guides</a></li></ul></div>
+      <div class="foot-col"><h2>Company</h2><ul>
+        <li><a href="../support.html">Support</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../terms.html">Terms</a></li>
+        <li><a href="mailto:support@tessel-ai.com">support@tessel-ai.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 [Company legal name] LLC, a Wyoming limited liability company.</p>
+      <p>Google Sheets is a trademark of Google LLC. Tessel is an independent product and is not made or endorsed by Google.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

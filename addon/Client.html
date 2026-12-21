@@ -1,0 +1,422 @@
+<script>
+(function () {
+  'use strict';
+
+  var FUNCTIONS = [
+    { name: 'TESSEL', desc: 'Ask anything. Point it at cells to give it context.', ex: '=TESSEL("Write a six-word tagline for", A2)' },
+    { name: 'TESSEL_EXTRACT', desc: 'Pull one detail out of text: an email, a name, a price.', ex: '=TESSEL_EXTRACT(A2, "email address")' },
+    { name: 'TESSEL_CLASSIFY', desc: 'Put text into exactly one of your categories.', ex: '=TESSEL_CLASSIFY(A2, "Billing, Bug, Feature request")' },
+    { name: 'TESSEL_TRANSLATE', desc: 'Translate text and keep its formatting.', ex: '=TESSEL_TRANSLATE(A2, "Spanish")' },
+    { name: 'TESSEL_SUMMARIZE', desc: 'Shorten long text to a set number of words.', ex: '=TESSEL_SUMMARIZE(A2, 20)' },
+    { name: 'TESSEL_LIST', desc: 'Make a list that fills the cells below.', ex: '=TESSEL_LIST("Blog post ideas about home coffee", 10)' },
+    { name: 'TESSEL_TABLE', desc: 'Make a table with a header row.', ex: '=TESSEL_TABLE("5 project tools with name, price, best for", 5)' },
+    { name: 'TESSEL_FORMULA', desc: 'Turn plain words into a Sheets formula.', ex: '=TESSEL_FORMULA("total of C where B is Paid", A1:D1)' }
+  ];
+  var CHUNK = 20;
+  var MAX_ROWS = 10000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { connected: false, account: null, ownKey: null, site: '' };
+  var ui = { tab: 'fill', forceMain: false, quality: 'fast', interval: 'year', provider: 'gemini', ctx: null, running: false, stop: false, pollTimer: null };
+
+  function run(name) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (resolve, reject) {
+      var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) {
+        reject(e && e.message ? e : new Error(String(e)));
+      });
+      r[name].apply(r, args);
+    });
+  }
+
+  function cleanError(e) {
+    var m = (e && e.message) || String(e);
+    return m.replace(/^Exception:\s*/, '').replace(/^Error:\s*/, '');
+  }
+
+  var toastTimer;
+  function toast(msg, isErr) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, isErr ? 6000 : 3200);
+  }
+
+  function busy(btn, on) {
+    btn.classList.toggle('busy', !!on);
+    btn.disabled = !!on;
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+  // ---------- Rendering ----------
+  function render() {
+    var usable = state.connected || !!state.ownKey || ui.forceMain;
+    $('viewWelcome').hidden = usable;
+    $('viewMain').hidden = !usable;
+    var a = state.account;
+    var pill = $('planPill');
+    if (state.connected && a) {
+      pill.hidden = false;
+      pill.textContent = a.plan === 'pro' ? 'Pro' : 'Free';
+      pill.className = 'plan-pill' + (a.plan === 'pro' ? ' pro' : '');
+    } else if (state.ownKey) {
+      pill.hidden = false; pill.textContent = 'Own key'; pill.className = 'plan-pill';
+    } else pill.hidden = true;
+    renderFooter();
+    renderAccount();
+  }
+
+  function renderFooter() {
+    var a = state.account;
+    var text = '', pct = 0;
+    if (state.ownKey) { text = 'Using your ' + (state.ownKey.provider === 'openai' ? 'OpenAI' : 'Gemini') + ' key. No limit.'; pct = 100; }
+    else if (state.connected && a) {
+      text = (a.remaining === 1 ? '1 call' : a.remaining.toLocaleString() + ' calls') + ' left' + (a.plan === 'pro' || !a.packCalls ? ' · resets ' + fmtDate(a.resetsAt) : '');
+      pct = a.limit ? Math.max(0, 100 - (a.used / a.limit) * 100) : 0;
+    } else text = 'Not connected';
+    $('footText').textContent = text;
+    var m = $('footMeter');
+    m.style.width = pct + '%';
+    m.classList.toggle('low', !state.ownKey && pct < 15);
+  }
+
+  function renderAccount() {
+    var a = state.account;
+    var connected = state.connected && a;
+    $('acctConnect').hidden = !!connected;
+    $('usageCard').hidden = !connected;
+    $('planFree').hidden = !connected || a.plan === 'pro';
+    $('planPro').hidden = !connected || a.plan !== 'pro';
+    $('btnSignOut').hidden = !state.connected;
+    $('accountEmail').textContent = connected ? a.email : '';
+    $('lnkHelp').href = (state.site || '') + '/support.html';
+    if (connected) {
+      $('usageUsed').textContent = a.used.toLocaleString();
+      $('usageLimit').textContent = a.limit.toLocaleString();
+      var pct = a.limit ? Math.min(100, (a.used / a.limit) * 100) : 0;
+      $('usageMeter').style.width = pct + '%';
+      $('usageMeter').classList.toggle('low', pct > 85);
+      var note = 'Resets on ' + fmtDate(a.resetsAt) + '.';
+      if (a.packCalls) note += ' Plus ' + a.packCalls.toLocaleString() + ' pack calls that never expire.';
+      note += ' Repeats of the same request are free.';
+      $('usageNote').textContent = note;
+      if (a.plan === 'pro') {
+        var renew = a.periodEnd ? ' Renews ' + new Date(a.periodEnd * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : '';
+        $('proDetail').textContent = (a.interval === 'year' ? 'Yearly plan.' : 'Monthly plan.') + renew + ' 5,000 calls a month and the Smart model.';
+      }
+    }
+    renderPrice();
+    var own = state.ownKey;
+    $('ownKeySet').hidden = !own;
+    $('ownKeyForm').hidden = !!own;
+    if (own) $('ownKeyText').textContent = 'Using your ' + (own.provider === 'openai' ? 'OpenAI' : 'Gemini') + ' key ' + own.masked;
+  }
+
+  function renderPrice() {
+    var yearly = ui.interval === 'year';
+    $('proPrice').textContent = yearly ? '$8' : '$12';
+    $('proNote').textContent = yearly ? '$96 billed once a year. Save $48.' : 'Billed monthly.';
+    document.querySelectorAll('[data-interval]').forEach(function (b) {
+      var on = b.getAttribute('data-interval') === ui.interval;
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+    });
+  }
+
+  function setTab(tab) {
+    ui.tab = tab;
+    var names = ['fill', 'functions', 'account'];
+    document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-tab') === tab); });
+    $('panelFill').hidden = tab !== 'fill';
+    $('panelFunctions').hidden = tab !== 'functions';
+    $('panelAccount').hidden = tab !== 'account';
+    document.querySelector('.tab-ink').style.transform = 'translateX(' + names.indexOf(tab) * 100 + '%)';
+    if (tab === 'fill') loadContext();
+  }
+
+  // ---------- Fill ----------
+  function loadContext() {
+    return run('sb_sheetContext').then(function (ctx) {
+      ui.ctx = ctx;
+      var sel = $('fillTarget');
+      var prev = sel.value;
+      sel.innerHTML = '';
+      var cols = ctx.columns.slice();
+      var lastNamed = -1;
+      cols.forEach(function (c, i) { if (c.name) lastNamed = i; });
+      cols = cols.slice(0, Math.max(lastNamed + 2, 1));
+      cols.forEach(function (c) {
+        var o = document.createElement('option');
+        o.value = c.letter;
+        o.textContent = c.letter + ' · ' + (c.name || 'empty column');
+        sel.appendChild(o);
+      });
+      var pick = prev && cols.some(function (c) { return c.letter === prev; }) ? prev : null;
+      if (!pick && ctx.selectedColumn && cols.some(function (c) { return c.letter === ctx.selectedColumn; }) && ctx.selectedColumn !== 'A') pick = ctx.selectedColumn;
+      if (!pick) { var empty = cols.filter(function (c) { return !c.name; })[0]; pick = empty ? empty.letter : cols[cols.length - 1].letter; }
+      sel.value = pick;
+      renderChips();
+      renderScope();
+    }).catch(function (e) { toast(cleanError(e), true); });
+  }
+
+  function renderChips() {
+    var box = $('fillChips');
+    box.innerHTML = '';
+    if (!ui.ctx) return;
+    var target = $('fillTarget').value;
+    ui.ctx.columns.filter(function (c) { return c.name && c.letter !== target; }).slice(0, 12).forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip';
+      b.innerHTML = '<span class="plus">+</span>';
+      b.appendChild(document.createTextNode(c.name));
+      b.title = 'Insert {{' + c.name + '}}';
+      b.addEventListener('click', function () { insertAtCursor($('fillInstruction'), '{{' + c.name + '}}'); });
+      box.appendChild(b);
+    });
+  }
+
+  function insertAtCursor(el, text) {
+    var s = el.selectionStart || el.value.length, e = el.selectionEnd || el.value.length;
+    var before = el.value.slice(0, s), after = el.value.slice(e);
+    var pad = before && !/\s$/.test(before) ? ' ' : '';
+    el.value = before + pad + text + after;
+    var pos = (before + pad + text).length;
+    el.focus(); el.setSelectionRange(pos, pos);
+  }
+
+  function rowsToFill() {
+    if (!ui.ctx) return 0;
+    return Math.min(ui.ctx.rowCount, MAX_ROWS);
+  }
+
+  function renderScope() {
+    var c = ui.ctx, n = rowsToFill();
+    var scope = $('fillScope');
+    if (!c || c.rowCount === 0) {
+      scope.innerHTML = 'Add some rows under your headers first.';
+      $('btnFill').disabled = true; $('btnFill').textContent = 'Fill rows';
+      return;
+    }
+    var end = c.startRow + n - 1;
+    scope.innerHTML = '<strong>' + plural(n, 'row') + '</strong> · ' + (n === 1 ? 'row ' + c.startRow : 'rows ' + c.startRow + ' to ' + end) +
+      (c.fromSelection ? ', from your selection' : '');
+    $('btnFill').disabled = ui.running;
+    $('btnFill').textContent = 'Fill ' + plural(n, 'row');
+  }
+
+  function startFill() {
+    var instruction = $('fillInstruction').value.trim();
+    if (!instruction) { $('fillInstruction').focus(); toast('Write what Tessel should put in the column.'); return; }
+    if (!state.connected && !state.ownKey) { setTab('account'); toast('Connect Tessel or add your own key first.'); return; }
+    var c = ui.ctx, total = rowsToFill();
+    if (!total) return;
+    var config = { target: $('fillTarget').value, instruction: instruction, skipFilled: $('fillSkip').checked, quality: ui.quality, startRow: c.startRow, endRow: c.startRow + total - 1 };
+    ui.running = true; ui.stop = false;
+    $('btnFill').hidden = true; $('fillProgress').hidden = false; $('fillResult').hidden = true; $('fillNudge').hidden = true;
+    var totals = { written: 0, skipped: 0, failed: 0 }, offset = 0, started = Date.now();
+    setProgress(0, total);
+
+    function step() {
+      if (ui.stop) return finish({ stopped: true });
+      run('sb_fillChunk', config, offset, CHUNK).then(function (r) {
+        totals.written += r.written; totals.skipped += r.skipped; totals.failed += r.failed;
+        offset += r.processed;
+        if (r.account) { state.account = r.account; renderFooter(); renderAccount(); }
+        setProgress(offset, total);
+        if (r.limitReached) return finish({ limit: true, left: total - offset + (r.failed || 0) });
+        if (r.failed && !r.written && r.error) return finish({ error: r.error });
+        if (r.done || r.processed === 0) return finish({});
+        step();
+      }).catch(function (e) { finish({ error: cleanError(e) }); });
+    }
+
+    function finish(how) {
+      ui.running = false;
+      $('fillProgress').hidden = true; $('btnFill').hidden = false; renderScope();
+      var box = $('fillResult'); box.hidden = false; box.className = 'result';
+      var secs = Math.max(1, Math.round((Date.now() - started) / 1000));
+      var undo = '<p class="muted-line">Earlier versions stay in File > Version history.</p>';
+      if (how.limit) {
+        box.className = 'result warn';
+        box.innerHTML = '<p>' + (totals.written ? 'Filled ' + plural(totals.written, 'row') + '. ' : '') +
+          'That used the rest of this month\u2019s calls, so about ' + plural(Math.max(1, how.left), 'row') + ' still need filling. Calls come back on ' + fmtDate(state.account && state.account.resetsAt) + '.</p>' +
+          '<div class="actions"><button class="link-btn" data-goto-account>See Pro</button><button class="link-btn" data-goto-ownkey>Use my own key</button></div>';
+      } else if (how.error && !totals.written) {
+        box.className = 'result err';
+        box.innerHTML = '<p></p>'; box.firstChild.textContent = how.error;
+      } else {
+        var parts = [];
+        parts.push(totals.written ? 'Filled ' + plural(totals.written, 'row') + ' in ' + secs + 's.' : 'Nothing needed filling.');
+        if (totals.skipped) parts.push(plural(totals.skipped, 'row') + ' skipped because they already had text or nothing to read.');
+        if (totals.failed) parts.push(plural(totals.failed, 'row') + ' could not be answered. Run Fill again to retry them.');
+        if (how.stopped) parts.unshift('Stopped.');
+        box.innerHTML = '<p></p>' + (totals.written ? undo : '');
+        box.firstChild.textContent = parts.join(' ');
+        var a = state.account;
+        if (totals.written && a && a.plan === 'free' && a.showFillNudge && !state.ownKey) setTimeout(function () { $('fillNudge').hidden = false; }, 700);
+      }
+      bindGotos(box);
+    }
+    step();
+  }
+
+  function setProgress(done, total) {
+    $('fillBar').style.width = Math.max(4, Math.round((done / total) * 100)) + '%';
+    $('fillStatus').textContent = done ? 'Filled ' + Math.min(done, total) + ' of ' + total : 'Reading your rows';
+  }
+
+  // ---------- Account ----------
+  function applyState(s) {
+    var wasPro = state.account && state.account.plan === 'pro';
+    state = s;
+    render();
+    if (!wasPro && s.account && s.account.plan === 'pro' && !$('checkoutWait').hidden) {
+      $('checkoutWait').hidden = true; stopPolling();
+      toast('Welcome to Pro. Thank you.');
+    }
+    return s;
+  }
+
+  function connect(btn) {
+    busy(btn, true);
+    run('sb_connect').then(function (s) { ui.forceMain = false; applyState(s); setTab('fill'); })
+      .catch(function (e) { toast(cleanError(e), true); })
+      .then(function () { busy(btn, false); });
+  }
+
+  function openExternal(promise, btn) {
+    var w = null;
+    try { w = window.open('', '_blank'); } catch (e) {}
+    if (w) { try { w.document.write('<p style="font:14px system-ui;padding:24px;color:#57534B">Opening secure checkout…</p>'); } catch (e) {} }
+    busy(btn, true);
+    return promise.then(function (url) {
+      if (w && !w.closed) w.location.href = url;
+      else window.open(url, '_blank');
+      return url;
+    }).catch(function (e) {
+      if (w && !w.closed) w.close();
+      toast(cleanError(e), true);
+      throw e;
+    }).then(function (u) { busy(btn, false); return u; }, function () { busy(btn, false); });
+  }
+
+  function startPolling() {
+    stopPolling();
+    var tries = 0;
+    ui.pollTimer = setInterval(function () {
+      if (++tries > 120) return stopPolling();
+      run('sb_refresh').then(applyState).catch(function () {});
+    }, 5000);
+  }
+  function stopPolling() { if (ui.pollTimer) clearInterval(ui.pollTimer); ui.pollTimer = null; }
+
+  function upgrade(kind, btn) {
+    openExternal(run('sb_checkout', kind), btn).then(function (url) {
+      if (url) { $('checkoutWait').hidden = false; startPolling(); }
+    });
+  }
+
+  // ---------- Wiring ----------
+  function bindGotos(root) {
+    (root || document).querySelectorAll('[data-goto-account]').forEach(function (b) {
+      b.onclick = function () { ui.forceMain = true; render(); setTab('account'); };
+    });
+    (root || document).querySelectorAll('[data-goto-ownkey]').forEach(function (b) {
+      b.onclick = function () { ui.forceMain = true; render(); setTab('account'); $('ownKeyBox').open = true; setTimeout(function () { $('ownKeyInput').focus(); }, 50); };
+    });
+  }
+
+  function renderFunctions() {
+    var list = $('fnList');
+    FUNCTIONS.forEach(function (f) {
+      var li = document.createElement('li'); li.className = 'fn';
+      li.innerHTML = '<div class="fn-head"><span class="fn-name"></span><button class="btn secondary small">Insert</button></div><p class="fn-desc"></p><code class="fn-ex"></code>';
+      li.querySelector('.fn-name').textContent = f.name;
+      li.querySelector('.fn-desc').textContent = f.desc;
+      li.querySelector('.fn-ex').textContent = f.ex;
+      var btn = li.querySelector('button');
+      btn.setAttribute('aria-label', 'Insert ' + f.name);
+      btn.addEventListener('click', function () {
+        busy(btn, true);
+        run('sb_insertFormula', f.ex).then(function (a1) { toast('Inserted in ' + a1 + '. Edit it to point at your cells.'); })
+          .catch(function (e) { toast(cleanError(e), true); }).then(function () { busy(btn, false); });
+      });
+      list.appendChild(li);
+    });
+  }
+
+  function wire() {
+    $('btnConnect').onclick = function () { connect($('btnConnect')); };
+    $('btnConnect2').onclick = function () { connect($('btnConnect2')); };
+    document.querySelectorAll('.tab').forEach(function (t) { t.onclick = function () { setTab(t.getAttribute('data-tab')); }; });
+    $('fillTarget').onchange = renderChips;
+    $('btnRescan').onclick = function () { loadContext().then(function () { toast('Using your current selection.'); }); };
+    $('btnFill').onclick = startFill;
+    $('btnStop').onclick = function () { ui.stop = true; $('fillStatus').textContent = 'Stopping after this batch'; };
+    document.querySelectorAll('[data-quality]').forEach(function (b) {
+      b.onclick = function () {
+        var q = b.getAttribute('data-quality');
+        var pro = state.account && state.account.plan === 'pro';
+        if (q === 'smart' && !pro && !state.ownKey) { $('smartHint').hidden = false; return; }
+        ui.quality = q;
+        document.querySelectorAll('[data-quality]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+      };
+    });
+    document.querySelectorAll('[data-interval]').forEach(function (b) { b.onclick = function () { ui.interval = b.getAttribute('data-interval'); renderPrice(); }; });
+    document.querySelectorAll('[data-provider]').forEach(function (b) {
+      b.onclick = function () {
+        ui.provider = b.getAttribute('data-provider');
+        document.querySelectorAll('[data-provider]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+        $('ownKeyInput').placeholder = ui.provider === 'openai' ? 'Paste your OpenAI key (sk-…)' : 'Paste your Gemini key (AIza…)';
+      };
+    });
+    $('btnUpgrade').onclick = function () { upgrade(ui.interval === 'year' ? 'pro_year' : 'pro_month', $('btnUpgrade')); };
+    $('btnPack').onclick = function () { upgrade('pack', $('btnPack')); };
+    $('btnPortal').onclick = function () { openExternal(run('sb_portal'), $('btnPortal')); };
+    $('btnCheckRefresh').onclick = function () { var b = $('btnCheckRefresh'); busy(b, true); run('sb_refresh').then(applyState).catch(function (e) { toast(cleanError(e), true); }).then(function () { busy(b, false); }); };
+    $('btnSaveKey').onclick = function () {
+      var b = $('btnSaveKey'); busy(b, true);
+      run('sb_saveOwnKey', ui.provider, $('ownKeyInput').value).then(function (s) { $('ownKeyInput').value = ''; applyState(s); toast('Key saved. It works.'); })
+        .catch(function (e) { toast(cleanError(e), true); }).then(function () { busy(b, false); });
+    };
+    $('btnRemoveKey').onclick = function () { run('sb_removeOwnKey').then(applyState).then(function () { toast('Key removed.'); }); };
+    $('btnSignOut').onclick = function () { run('sb_signOut').then(function (s) { ui.forceMain = false; applyState(s); }); };
+    $('btnNudgeClose').onclick = function () { $('fillNudge').hidden = true; run('sb_nudgeSeen').then(function () { if (state.account) state.account.showFillNudge = false; }); };
+    $('btnFreeze').onclick = function () {
+      var b = $('btnFreeze'); busy(b, true);
+      run('sb_freeze', true).then(function (n) {
+        var m = $('freezeMsg'); m.hidden = false;
+        m.textContent = n ? plural(n, 'formula') + ' frozen. The answers are plain text now.' : 'No Tessel formulas on this sheet.';
+      }).catch(function (e) { toast(cleanError(e), true); }).then(function () { busy(b, false); });
+    };
+    window.addEventListener('focus', function () {
+      if (!$('checkoutWait').hidden) run('sb_refresh').then(applyState).catch(function () {});
+      else if (ui.tab === 'fill' && !ui.running && !$('viewMain').hidden) loadContext();
+    });
+    bindGotos();
+  }
+
+  function init() {
+    renderFunctions();
+    wire();
+    run('sb_getState').then(function (s) {
+      applyState(s);
+      var start = document.body.getAttribute('data-start-tab');
+      if (!$('viewMain').hidden) setTab(start === 'functions' || start === 'account' ? start : 'fill');
+      else if (start === 'functions') { ui.forceMain = true; render(); setTab('functions'); }
+      if (s.connected) run('sb_refresh').then(applyState).catch(function () {});
+    }).catch(function (e) { toast(cleanError(e), true); });
+  }
+
+  init();
+})();
+</script>
